@@ -1,0 +1,24 @@
+# CQ4: Penyimpan Prasasti Blanjong dan perbandingan peringkat.
+# Jalankan reasoner; UNION menggantikan VALUES untuk panel Snap SPARQL.
+PREFIX cb: <http://cagarbudaya.bali/rsbp2026#>
+SELECT DISTINCT ?penyimpan ?namaPenyimpan ?peringkatPenyimpan ?peringkatPrasasti ?peringkatSama
+WHERE {
+  ?penyimpan a cb:PenyimpanBendaCagarBudaya ; cb:memuat cb:obj_prasasti-blanjong ; cb:nama ?namaLiteral .
+  BIND(STR(?namaLiteral) AS ?namaPenyimpan)
+  {
+    { ?penyimpan a cb:CagarBudayaNasional . BIND(STR("nasional") AS ?peringkatPenyimpan) }
+    UNION
+    { ?penyimpan a cb:CagarBudayaProvinsi . BIND(STR("provinsi") AS ?peringkatPenyimpan) }
+    UNION
+    { ?penyimpan a cb:CagarBudayaKabupatenKota . BIND(STR("kabupaten/kota") AS ?peringkatPenyimpan) }
+  }
+  {
+    { cb:obj_prasasti-blanjong a cb:CagarBudayaNasional . BIND(STR("nasional") AS ?peringkatPrasasti) }
+    UNION
+    { cb:obj_prasasti-blanjong a cb:CagarBudayaProvinsi . BIND(STR("provinsi") AS ?peringkatPrasasti) }
+    UNION
+    { cb:obj_prasasti-blanjong a cb:CagarBudayaKabupatenKota . BIND(STR("kabupaten/kota") AS ?peringkatPrasasti) }
+  }
+  BIND(STR(?peringkatPenyimpan = ?peringkatPrasasti) AS ?peringkatSama)
+}
+ORDER BY ?namaPenyimpan

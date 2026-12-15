@@ -1,0 +1,13 @@
+# CQ2: Warisan budaya apa saja yang berada di Kabupaten Klungkung?
+# Jalankan pada graf hasil inferensi (subkelas dan beradaDi transitif).
+PREFIX cb: <http://cagarbudaya.bali/rsbp2026#>
+
+SELECT DISTINCT ?objek ?nama ?jenis
+WHERE {
+  { ?objek a cb:CagarBudaya . BIND(STR("cagar budaya") AS ?jenis) }
+  UNION
+  { ?objek a cb:WarisanBudayaTakbenda . BIND(STR("warisan budaya takbenda") AS ?jenis) }
+  ?objek cb:nama ?namaLiteral ; cb:beradaDi cb:wil_kab-klungkung .
+  BIND(STR(?namaLiteral) AS ?nama)
+}
+ORDER BY ?jenis ?nama

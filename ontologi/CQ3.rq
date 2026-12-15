@@ -1,0 +1,18 @@
+# CQ3: Siapa pemberi izin pemindahan Prasasti Blanjong dan objek lain
+# yang memerlukan izin dari pejabat yang sama?
+# izinPemindahanDari diperoleh dari restriction hasValue kelas peringkat.
+# Prasasti Blanjong dikecualikan dari daftar objek lain.
+PREFIX cb: <http://cagarbudaya.bali/rsbp2026#>
+
+SELECT DISTINCT ?pejabat ?objekLain ?namaObjekLain
+WHERE {
+  cb:obj_prasasti-blanjong cb:izinPemindahanDari ?p .
+  ?p cb:nama ?pejabatLiteral .
+  BIND(STR(?pejabatLiteral) AS ?pejabat)
+  OPTIONAL {
+    ?objekLain a cb:CagarBudaya ; cb:izinPemindahanDari ?p ; cb:nama ?namaLiteral .
+    BIND(STR(?namaLiteral) AS ?namaObjekLain)
+    FILTER (?objekLain != cb:obj_prasasti-blanjong)
+  }
+}
+ORDER BY ?pejabat ?namaObjekLain
