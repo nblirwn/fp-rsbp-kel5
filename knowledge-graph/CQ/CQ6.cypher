@@ -2,9 +2,6 @@
 // Pertanyaan: Cagar budaya mana yang boleh diadaptasi untuk kepentingan masa kini,
 //             dan mana yang tidak boleh?
 // Fitur Cypher: IS_A*0.., nearest-ancestor inheritance (length(p), collect()[0]), ORDER BY.
-// Catatan Pasangan B: default ("tidak") ditaruh di WarisanBudaya, pengecualian ("ya") di
-//                     BangunanCagarBudaya & StrukturCagarBudaya; query mengambil leluhur terdekat.
-// Hasil pada snapshot 5 Des 2026: 49 baris (3 "tidak" di paling atas + 46 "ya").
 
 MATCH (o:Individual)-[:IS_A*1..]->(:Class {name: "CagarBudaya"})
 WITH DISTINCT o

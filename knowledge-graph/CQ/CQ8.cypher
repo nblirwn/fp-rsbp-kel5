@@ -2,11 +2,6 @@
 // Pertanyaan: Cagar budaya mana yang belum memiliki juru pelihara tercatat,
 //             dan mana yang belum terpetakan sampai kecamatan?
 // Fitur Cypher: IS_A*1.., OPTIONAL MATCH, BERADA_DI*1.., count(DISTINCT) = 0 (CWA), CASE, ORDER BY.
-// Catatan Pasangan B: Neo4j bekerja di bawah Closed World Assumption (ketiadaan relasi langsung
-//                     dianggap count = 0), sedangkan OWL (OWA) membedakan "belum tercatat" dari "tidak ada".
-// Hasil pada snapshot 5 Des 2026: 29 baris unik
-//   - 29 objek tanpa juru pelihara tercatat
-//   -  1 objek tanpa kecamatan (Hotel Inna Bali Heritage, di baris paling atas)
 
 MATCH (o:Individual)-[:IS_A*1..]->(:Class {name: "CagarBudaya"})
 WITH DISTINCT o

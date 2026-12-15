@@ -1,8 +1,6 @@
 // CQ2 — Inferensi subkelas (inheritance) + transitivitas lokasi.
 // Pertanyaan: Warisan budaya apa saja, cagar budaya maupun takbenda, yang berada di Kabupaten Klungkung?
 // Fitur Cypher: IS_A*1.., BERADA_DI*1.., DISTINCT, CASE, ORDER BY.
-// Catatan Pasangan B: di Ontologi reasoner menutup subkelas & beradaDi otomatis;
-//                     di Neo4j traversal ditulis eksplisit dengan *1.. dan DISTINCT mencegah duplikasi jalur IS_A.
 
 MATCH (o:Individual)-[:IS_A*1..]->(c:Class)
 WHERE c.name IN ["CagarBudaya", "WarisanBudayaTakbenda"]

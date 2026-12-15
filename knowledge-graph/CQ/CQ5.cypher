@@ -3,8 +3,6 @@
 //             dan di kecamatan mana kelompok itu berada?
 // Fitur Cypher: pola simpul perantara BAGIAN_DARI (menggantikan simetri/property chain), IS_A*1..,
 //               OPTIONAL MATCH + BERADA_DI*1.., ORDER BY.
-// Catatan Pasangan B: di Ontologi satuKelompokDengan diinferensi otomatis dari property chain bagianDari;
-//                     di Neo4j tidak ada relasi SATU_KELOMPOK_DENGAN terinferensi, sehingga query melintasi node kelompok (g).
 
 MATCH (s:Individual {name: "Pura Luhur Muncak Sari"})-[:BAGIAN_DARI]->(g:Individual)-[:IS_A]->(:Class {name: "KelompokObjek"})
 MATCH (o:Individual)-[:BAGIAN_DARI]->(g)

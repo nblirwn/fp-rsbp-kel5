@@ -2,8 +2,6 @@
 // Pertanyaan: Adakah situs atau kawasan cagar budaya yang menempati dua kabupaten/kota
 //             atau lebih, sehingga seharusnya berperingkat provinsi?
 // Fitur Cypher: IS_A*0.., BERADA_DI*1.., OPTIONAL MATCH, agregasi collect(DISTINCT), filter size() >= 2.
-// Hasil pada snapshot 5 Des 2026: 0 baris (kedua situs hanya berada di 1 kabupaten).
-// Untuk menguji skenario modifikasi langsung 3 menit saat demo, lihat demo_modifikasi_CQ7.cypher.
 
 MATCH (o:Individual)-[:IS_A]->(:Class)-[:IS_A*0..]->(jenis:Class)
 WHERE jenis.name IN ["SitusCagarBudaya", "KawasanCagarBudaya"]
