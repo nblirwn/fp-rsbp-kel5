@@ -1,0 +1,2252 @@
+# ---------------------------------------------------------------------------
+@prefix :     <http://cagarbudaya.bali/rsbp2026#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<http://cagarbudaya.bali/rsbp2026> a owl:Ontology ;
+    rdfs:label "Ontologi cagar budaya Bali"@id ;
+    rdfs:comment "Model pengetahuan pelestarian warisan budaya di Provinsi Bali. Data objek: balaibudayabali.com (akses 5 Des 2026). Aturan: UU 11/2010 dan PP 1/2022."@id .
+
+#################################################################
+# 1. Warisan budaya: dua cabang
+
+:WarisanBudaya a owl:Class ; rdfs:label "warisan budaya"@id .
+
+:WarisanBudayaKebendaan a owl:Class ; rdfs:subClassOf :WarisanBudaya ;
+    rdfs:label "warisan budaya kebendaan"@id .
+:WarisanBudayaTakbenda a owl:Class ; rdfs:subClassOf :WarisanBudaya ;
+    rdfs:label "warisan budaya takbenda"@id .
+:WarisanBudayaKebendaan owl:disjointWith :WarisanBudayaTakbenda .
+
+:DomainTradisiLisan a owl:Class ; rdfs:subClassOf :WarisanBudayaTakbenda ;
+    rdfs:label "tradisi dan ekspresi lisan"@id .
+:DomainSeniPertunjukan a owl:Class ; rdfs:subClassOf :WarisanBudayaTakbenda ;
+    rdfs:label "seni pertunjukan"@id .
+:DomainAdatRitus a owl:Class ; rdfs:subClassOf :WarisanBudayaTakbenda ;
+    rdfs:label "adat istiadat masyarakat, ritus, dan perayaan-perayaan"@id .
+:DomainPengetahuanAlam a owl:Class ; rdfs:subClassOf :WarisanBudayaTakbenda ;
+    rdfs:label "pengetahuan dan kebiasaan perilaku mengenai alam dan semesta"@id .
+:DomainKerajinanTradisional a owl:Class ; rdfs:subClassOf :WarisanBudayaTakbenda ;
+    rdfs:label "keterampilan dan kemahiran kerajinan tradisional"@id .
+[ a owl:AllDisjointClasses ; owl:members ( :DomainTradisiLisan :DomainSeniPertunjukan :DomainAdatRitus
+                                              :DomainPengetahuanAlam :DomainKerajinanTradisional ) ] .
+
+#################################################################
+# 2. Cagar budaya dan lima jenisnya (UU Pasal 1 angka 1-6)
+
+:CagarBudaya a owl:Class ; rdfs:subClassOf :WarisanBudayaKebendaan ;
+    rdfs:label "cagar budaya"@id ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( :BendaCagarBudaya :BangunanCagarBudaya
+                                                      :StrukturCagarBudaya :SitusCagarBudaya :KawasanCagarBudaya ) ] .
+
+:BendaCagarBudaya a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "benda cagar budaya"@id ;
+    rdfs:comment "Benda alam dan/atau buatan manusia, bergerak maupun tidak bergerak (UU Pasal 1 angka 2)."@id .
+:BangunanCagarBudaya a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "bangunan cagar budaya"@id ;
+    rdfs:comment "Susunan binaan untuk kebutuhan ruang, beratap; boleh berunsur banyak atau menyatu dengan formasi alam (UU Pasal 1 angka 3, Pasal 7)."@id .
+:StrukturCagarBudaya a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "struktur cagar budaya"@id ;
+    rdfs:comment "Susunan binaan yang menyatu dengan alam untuk kebutuhan ruang kegiatan (UU Pasal 1 angka 4)."@id .
+:SitusCagarBudaya a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "situs cagar budaya"@id ;
+    rdfs:comment "Lokasi yang mengandung benda, bangunan, dan/atau struktur cagar budaya sebagai bukti masa lalu (UU Pasal 1 angka 5, Pasal 9)."@id .
+:KawasanCagarBudaya a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "kawasan cagar budaya"@id ;
+    rdfs:comment "Satuan ruang geografis dengan dua situs cagar budaya atau lebih yang berdekatan (UU Pasal 1 angka 6, Pasal 10)."@id .
+[ a owl:AllDisjointClasses ; owl:members ( :BendaCagarBudaya :BangunanCagarBudaya :StrukturCagarBudaya
+                                            :SitusCagarBudaya :KawasanCagarBudaya ) ] .
+
+:Pura a owl:Class ; rdfs:subClassOf :BangunanCagarBudaya ; rdfs:label "pura"@id .
+:PuraDalem a owl:Class ; rdfs:subClassOf :Pura ; rdfs:label "pura dalem"@id .
+:PuraPuseh a owl:Class ; rdfs:subClassOf :Pura ; rdfs:label "pura puseh"@id .
+:PuraDesa a owl:Class ; rdfs:subClassOf :Pura ; rdfs:label "pura desa"@id .
+:PuraKahyanganJagat a owl:Class ; rdfs:subClassOf :Pura ; rdfs:label "pura kahyangan jagat"@id .
+:PuraLuhur a owl:Class ; rdfs:subClassOf :Pura ; rdfs:label "pura luhur"@id .
+:Masjid a owl:Class ; rdfs:subClassOf :BangunanCagarBudaya ; rdfs:label "masjid"@id .
+:RumahTinggal a owl:Class ; rdfs:subClassOf :BangunanCagarBudaya ; rdfs:label "rumah tinggal"@id .
+:Hotel a owl:Class ; rdfs:subClassOf :BangunanCagarBudaya ; rdfs:label "hotel"@id .
+[ a owl:AllDisjointClasses ; owl:members ( :Pura :Masjid :RumahTinggal :Hotel ) ] .
+
+#################################################################
+# 3. Peringkat cagar budaya dan pejabatnya (UU Pasal 45 dan Pasal 67)
+
+:CagarBudayaNasional a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "cagar budaya peringkat nasional"@id ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :ditetapkanOleh ; owl:hasValue :jab_menteri ] ,
+                     [ a owl:Restriction ; owl:onProperty :izinPemindahanDari ; owl:hasValue :jab_menteri ] .
+:CagarBudayaProvinsi a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "cagar budaya peringkat provinsi"@id ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :ditetapkanOleh ; owl:hasValue :jab_gubernur ] ,
+                     [ a owl:Restriction ; owl:onProperty :izinPemindahanDari ; owl:hasValue :jab_gubernur ] .
+:CagarBudayaKabupatenKota a owl:Class ; rdfs:subClassOf :CagarBudaya ; rdfs:label "cagar budaya peringkat kabupaten/kota"@id ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty :ditetapkanOleh ; owl:hasValue :jab_bupati_wali_kota ] ,
+                     [ a owl:Restriction ; owl:onProperty :izinPemindahanDari ; owl:hasValue :jab_bupati_wali_kota ] .
+[ a owl:AllDisjointClasses ; owl:members ( :CagarBudayaNasional :CagarBudayaProvinsi :CagarBudayaKabupatenKota ) ] .
+
+:jab_menteri a :Pejabat ; :nama "Menteri" .
+:jab_gubernur a :Pejabat ; :nama "Gubernur" .
+:jab_bupati_wali_kota a :Pejabat ; :nama "Bupati/Wali Kota" .
+
+#################################################################
+# 4. Kelas terdefinisi dan aturan
+
+:PenyimpanBendaCagarBudaya a owl:Class ; rdfs:label "penyimpan benda cagar budaya"@id ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :WarisanBudayaKebendaan
+                           [ a owl:Restriction ; owl:onProperty :memuat ; owl:someValuesFrom :BendaCagarBudaya ] ) ] .
+
+:DapatDiadaptasi a owl:Class ; rdfs:label "dapat diadaptasi"@id ;
+    owl:equivalentClass [ a owl:Class ; owl:unionOf ( :BangunanCagarBudaya :StrukturCagarBudaya ) ] .
+:TidakDapatDiadaptasi a owl:Class ; rdfs:label "tidak dapat diadaptasi"@id ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :CagarBudaya
+                           [ a owl:Class ; owl:unionOf ( :BendaCagarBudaya :SitusCagarBudaya :KawasanCagarBudaya ) ] ) ] .
+:DapatDiadaptasi owl:disjointWith :TidakDapatDiadaptasi .
+
+[ a owl:Class ; owl:intersectionOf (
+      [ a owl:Class ; owl:unionOf ( :SitusCagarBudaya :KawasanCagarBudaya ) ]
+      [ a owl:Restriction ; owl:onProperty :beradaDi ; owl:onClass :KabupatenKota ;
+        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ] ) ] rdfs:subClassOf :CagarBudayaProvinsi .
+
+#################################################################
+# 5. Wilayah
+
+:Wilayah a owl:Class ; rdfs:label "wilayah"@id .
+:Provinsi a owl:Class ; rdfs:subClassOf :Wilayah ; rdfs:label "provinsi"@id .
+:KabupatenKota a owl:Class ; rdfs:subClassOf :Wilayah ; rdfs:label "kabupaten/kota"@id .
+:Kecamatan a owl:Class ; rdfs:subClassOf :Wilayah ; rdfs:label "kecamatan"@id .
+:Desa a owl:Class ; rdfs:subClassOf :Wilayah ; rdfs:label "desa/kelurahan"@id .
+[ a owl:AllDisjointClasses ; owl:members ( :Provinsi :KabupatenKota :Kecamatan :Desa ) ] .
+
+#################################################################
+# 6. Kelas pendukung
+
+:Orang a owl:Class ; rdfs:label "orang"@id .
+:Pejabat a owl:Class ; rdfs:subClassOf :Orang ; rdfs:label "pejabat (jabatan)"@id .
+:JuruPelihara a owl:Class ; rdfs:subClassOf :Orang ; rdfs:label "juru pelihara"@id ;
+    rdfs:comment "Pengamanan cagar budaya dapat dilakukan oleh juru pelihara (UU Pasal 62, PP Pasal 73)."@id .
+:Pejabat owl:disjointWith :JuruPelihara .
+:KelompokObjek a owl:Class ; rdfs:label "kelompok objek"@id ;
+    rdfs:comment "Kelompok objek menurut dokumentasi balai, misalnya Catur Angga dan DAS Pakerisan. Bukan kawasan cagar budaya."@id .
+:Laporan a owl:Class ; rdfs:label "laporan pendokumentasian"@id .
+[ a owl:AllDisjointClasses ; owl:members ( :WarisanBudaya :Wilayah :Orang :KelompokObjek :Laporan ) ] .
+
+#################################################################
+# 7. Object property
+
+:beradaDi a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "berada di"@id .
+:memuat a owl:ObjectProperty ; owl:inverseOf :beradaDi ; rdfs:label "memuat"@id .
+
+:bagianDari a owl:ObjectProperty ; rdfs:domain :WarisanBudaya ; rdfs:range :KelompokObjek ;
+    rdfs:label "bagian dari"@id .
+:satuKelompokDengan a owl:ObjectProperty , owl:SymmetricProperty ; rdfs:label "satu kelompok dengan"@id ;
+    owl:propertyChainAxiom ( :bagianDari [ owl:inverseOf :bagianDari ] ) .
+
+:ditetapkanOleh a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :CagarBudaya ; rdfs:range :Pejabat ;
+    rdfs:label "ditetapkan oleh"@id .
+:menetapkan a owl:ObjectProperty ; owl:inverseOf :ditetapkanOleh ; rdfs:label "menetapkan"@id .
+:izinPemindahanDari a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain :CagarBudaya ; rdfs:range :Pejabat ;
+    rdfs:label "izin pemindahan dari"@id ; rdfs:comment "Pejabat pemberi izin pemindahan/pemisahan (UU Pasal 67)."@id .
+:memilikiJuruPelihara a owl:ObjectProperty ; rdfs:domain :CagarBudaya ; rdfs:range :JuruPelihara ;
+    rdfs:label "memiliki juru pelihara"@id .
+:juruPeliharaPada a owl:ObjectProperty ; owl:inverseOf :memilikiJuruPelihara ; rdfs:label "juru pelihara pada"@id .
+:didokumentasikanDalam a owl:ObjectProperty ; rdfs:domain :WarisanBudaya ; rdfs:range :Laporan ;
+    rdfs:label "didokumentasikan dalam"@id .
+:mendokumentasikan a owl:ObjectProperty ; owl:inverseOf :didokumentasikanDalam ; rdfs:label "mendokumentasikan"@id .
+
+#################################################################
+# 8. Data property
+
+:nama a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:range xsd:string ; rdfs:label "nama"@id .
+:alamatLengkap a owl:DatatypeProperty ; rdfs:domain :WarisanBudaya ; rdfs:range xsd:string ; rdfs:label "alamat lengkap"@id .
+:lintang a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :WarisanBudaya ; rdfs:range xsd:decimal ; rdfs:label "lintang"@id .
+:bujur a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :WarisanBudaya ; rdfs:range xsd:decimal ; rdfs:label "bujur"@id .
+:urlSumber a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "URL sumber"@id .
+:idSumber a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :WarisanBudaya ; rdfs:range xsd:string ; rdfs:label "ID sumber"@id .
+:jenisKegiatanLaporan a owl:DatatypeProperty ; rdfs:domain :Laporan ; rdfs:range xsd:string ; rdfs:label "jenis kegiatan laporan"@id .
+:tahunLaporan a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain :Laporan ; rdfs:range xsd:gYear ; rdfs:label "tahun laporan"@id .
+:namaBerkasLaporan a owl:DatatypeProperty ; rdfs:domain :Laporan ; rdfs:range xsd:string ; rdfs:label "nama berkas laporan"@id .
+
+# ===================================================================
+# BAGIAN 2: INDIVIDU (dihasilkan tools/bangun_individu.py dari snapshot CSV)
+# ===================================================================
+
+# ---- wilayah (setiap wilayah beradaDi wilayah satu tingkat di atasnya)
+:wil_desa-aan a :Desa ; :nama "Desa Aan" ;
+    :beradaDi :wil_kec-banjarangkan .
+:wil_desa-adat-bongan-gede a :Desa ; :nama "Desa Adat Bongan Gede" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_desa-adat-jimbaran a :Desa ; :nama "Desa Adat Jimbaran" ;
+    :beradaDi :wil_kec-kuta-selatan .
+:wil_desa-adat-kapal a :Desa ; :nama "Desa Adat Kapal" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_desa-adat-kesiman a :Desa ; :nama "Desa Adat Kesiman" ;
+    :beradaDi :wil_kab-denpasar .
+:wil_desa-adat-lembongan a :Desa ; :nama "Desa Adat Lembongan" ;
+    :beradaDi :wil_kec-nusa-penida .
+:wil_desa-adat-ngis a :Desa ; :nama "Desa Adat Ngis" ;
+    :beradaDi :wil_kec-manggis .
+:wil_desa-adat-penglipuran a :Desa ; :nama "Desa Adat Penglipuran" ;
+    :beradaDi :wil_kec-bangli .
+:wil_desa-adat-pengotan a :Desa ; :nama "Desa Adat Pengotan" ;
+    :beradaDi :wil_kec-bangli .
+:wil_desa-adat-selat a :Desa ; :nama "Desa Adat Selat" ;
+    :beradaDi :wil_kec-selat .
+:wil_desa-amed a :Desa ; :nama "Desa Amed" ;
+    :beradaDi :wil_kec-abang .
+:wil_desa-babahan a :Desa ; :nama "Desa Babahan" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-banjarangkan a :Desa ; :nama "Desa Banjarangkan" ;
+    :beradaDi :wil_kec-banjarangkan .
+:wil_desa-banyuning a :Desa ; :nama "Desa Banyuning" ;
+    :beradaDi :wil_kec-buleleng .
+:wil_desa-batubulan a :Desa ; :nama "Desa Batubulan" ;
+    :beradaDi :wil_kec-sukawati .
+:wil_desa-batukandik a :Desa ; :nama "Desa Batukandik" ;
+    :beradaDi :wil_kec-nusa-penida .
+:wil_desa-bebandem a :Desa ; :nama "Desa Bebandem" ;
+    :beradaDi :wil_kec-bebandem .
+:wil_desa-bedulu a :Desa ; :nama "Desa Bedulu" ;
+    :beradaDi :wil_kec-blahbatuh .
+:wil_desa-biaung a :Desa ; :nama "Desa Biaung" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-blahkiuh a :Desa ; :nama "Desa Blahkiuh" ;
+    :beradaDi :wil_kec-abiansemal .
+:wil_desa-buahan a :Desa ; :nama "Desa Buahan" ;
+    :beradaDi :wil_kec-payangan .
+:wil_desa-carangsari a :Desa ; :nama "Desa Carangsari" ;
+    :beradaDi :wil_kec-petang .
+:wil_desa-celuk a :Desa ; :nama "Desa Celuk" ;
+    :beradaDi :wil_kec-sukawati .
+:wil_desa-cemagi a :Desa ; :nama "Desa Cemagi" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_desa-dangin-tukadaya a :Desa ; :nama "Desa Dangin Tukadaya" ;
+    :beradaDi :wil_kec-jembrana .
+:wil_desa-dauh-puri-kaja a :Desa ; :nama "Desa Dauh Puri Kaja" ;
+    :beradaDi :wil_kab-denpasar .
+:wil_desa-dauh-puri-marga a :Desa ; :nama "Desa Dauh Puri Marga" ;
+    :beradaDi :wil_kec-marga .
+:wil_desa-dawan a :Desa ; :nama "Desa Dawan" ;
+    :beradaDi :wil_kec-dawan .
+:wil_desa-denbatas a :Desa ; :nama "Desa Denbatas" ;
+    :beradaDi :wil_kec-tabanan .
+:wil_desa-gelgel a :Desa ; :nama "Desa Gelgel" ;
+    :beradaDi :wil_kec-klungkung .
+:wil_desa-jatiluwih a :Desa ; :nama "Desa Jatiluwih" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-jumpai a :Desa ; :nama "Desa Jumpai" ;
+    :beradaDi :wil_kec-klungkung .
+:wil_desa-kerambitan a :Desa ; :nama "Desa Kerambitan" ;
+    :beradaDi :wil_kec-kerambitan .
+:wil_desa-kertha-mandala a :Desa ; :nama "Desa Kertha Mandala" ;
+    :beradaDi :wil_kec-abang .
+:wil_desa-kusamba a :Desa ; :nama "Desa Kusamba" ;
+    :beradaDi :wil_kec-dawan .
+:wil_desa-laba-sari a :Desa ; :nama "Desa Laba Sari" ;
+    :beradaDi :wil_kec-abang .
+:wil_desa-loloan a :Desa ; :nama "Desa Loloan" ;
+    :beradaDi :wil_kec-negara .
+:wil_desa-luwus a :Desa ; :nama "Desa Luwus" ;
+    :beradaDi :wil_kec-baturiti .
+:wil_desa-manikliyu a :Desa ; :nama "Desa Manikliyu" ;
+    :beradaDi :wil_kec-kintamani .
+:wil_desa-manukaya a :Desa ; :nama "Desa Manukaya" ;
+    :beradaDi :wil_kec-tampaksiring .
+:wil_desa-mengwi a :Desa ; :nama "Desa Mengwi" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_desa-munduk a :Desa ; :nama "Desa Munduk" ;
+    :beradaDi :wil_kec-banjar .
+:wil_desa-padangbulia a :Desa ; :nama "Desa Padangbulia" ;
+    :beradaDi :wil_kec-sukasada .
+:wil_desa-pajukutan a :Desa ; :nama "Desa Pajukutan" ;
+    :beradaDi :wil_kec-nusa-penida .
+:wil_desa-pangsan a :Desa ; :nama "Desa Pangsan" ;
+    :beradaDi :wil_kec-petang .
+:wil_desa-pecatu a :Desa ; :nama "Desa Pecatu" ;
+    :beradaDi :wil_kec-kuta-selatan .
+:wil_desa-pegayaman a :Desa ; :nama "Desa Pegayaman" ;
+    :beradaDi :wil_kec-sukasada .
+:wil_desa-pejeng a :Desa ; :nama "Desa Pejeng" ;
+    :beradaDi :wil_kec-tampaksiring .
+:wil_desa-pejukutan a :Desa ; :nama "Desa Pejukutan" ;
+    :beradaDi :wil_kec-nusa-penida .
+:wil_desa-pekraman-sekartaji a :Desa ; :nama "Desa Pekraman Sekartaji" ;
+    :beradaDi :wil_kec-tabanan .
+:wil_desa-pelaga a :Desa ; :nama "Desa Pelaga" ;
+    :beradaDi :wil_kec-petang .
+:wil_desa-peliatan a :Desa ; :nama "Desa Peliatan" ;
+    :beradaDi :wil_kec-ubud .
+:wil_desa-pemecutan-kaja a :Desa ; :nama "Desa Pemecutan Kaja" ;
+    :beradaDi :wil_kec-denpasar-utara .
+:wil_desa-perean-tengah a :Desa ; :nama "Desa Perean Tengah" ;
+    :beradaDi :wil_kec-baturiti .
+:wil_desa-pupuan a :Desa ; :nama "Desa Pupuan" ;
+    :beradaDi :wil_kec-pupuan .
+:wil_desa-rejasa a :Desa ; :nama "Desa Rejasa" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-sandakan a :Desa ; :nama "Desa Sandakan" ;
+    :beradaDi :wil_kec-petang .
+:wil_desa-sanding a :Desa ; :nama "Desa Sanding" ;
+    :beradaDi :wil_kec-tampaksiring .
+:wil_desa-sangketan a :Desa ; :nama "Desa Sangketan" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-sanur a :Desa ; :nama "Desa Sanur" ;
+    :beradaDi :wil_kec-denpasar-selatan .
+:wil_desa-sanur-kauh a :Desa ; :nama "Desa Sanur Kauh" ;
+    :beradaDi :wil_kec-denpasar-selatan .
+:wil_desa-sedang a :Desa ; :nama "Desa Sedang" ;
+    :beradaDi :wil_kec-abiansemal .
+:wil_desa-selat-duda a :Desa ; :nama "Desa Selat Duda" ;
+    :beradaDi :wil_kec-selat .
+:wil_desa-semarapura-kelod-kangin a :Desa ; :nama "Desa Semarapura Kelod Kangin" ;
+    :beradaDi :wil_kec-dawan .
+:wil_desa-sembung a :Desa ; :nama "Desa Sembung" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_desa-sibang-gede a :Desa ; :nama "Desa Sibang Gede" ;
+    :beradaDi :wil_kec-abiansemal .
+:wil_desa-sukawana a :Desa ; :nama "Desa Sukawana" ;
+    :beradaDi :wil_kec-kintamani .
+:wil_desa-sumerta-kaja a :Desa ; :nama "Desa Sumerta Kaja" ;
+    :beradaDi :wil_kec-denpasar-timur .
+:wil_desa-tampaksiring a :Desa ; :nama "Desa Tampaksiring" ;
+    :beradaDi :wil_kec-tampaksiring .
+:wil_desa-tangkas a :Desa ; :nama "Desa Tangkas" ;
+    :beradaDi :wil_kec-klungkung .
+:wil_desa-tihingan a :Desa ; :nama "Desa Tihingan" ;
+    :beradaDi :wil_kec-banjarangkan .
+:wil_desa-trunyan a :Desa ; :nama "Desa Trunyan" ;
+    :beradaDi :wil_kec-kintamani .
+:wil_desa-tua a :Desa ; :nama "Desa Tua" ;
+    :beradaDi :wil_kec-penebel .
+:wil_desa-tumbu a :Desa ; :nama "Desa Tumbu" ;
+    :beradaDi :wil_kec-karangasem .
+:wil_kel-cempaga a :Desa ; :nama "Kelurahan Cempaga" ;
+    :beradaDi :wil_kec-bangli .
+:wil_kel-gilimanuk a :Desa ; :nama "Kelurahan Gilimanuk" ;
+    :beradaDi :wil_kec-melaya .
+:wil_kel-jimbaran a :Desa ; :nama "Kelurahan Jimbaran" ;
+    :beradaDi :wil_kec-kuta-selatan .
+:wil_kel-kampung-kajanan a :Desa ; :nama "Kelurahan Kampung Kajanan" ;
+    :beradaDi :wil_kec-buleleng .
+:wil_kel-kapal a :Desa ; :nama "Kelurahan Kapal" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_kel-loloan-timur a :Desa ; :nama "Kelurahan Loloan Timur" ;
+    :beradaDi :wil_kec-jembrana .
+:wil_kel-lukluk a :Desa ; :nama "Kelurahan Lukluk" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_kel-paket-agung a :Desa ; :nama "Kelurahan Paket Agung" ;
+    :beradaDi :wil_kec-buleleng .
+:wil_kel-pendem a :Desa ; :nama "Kelurahan Pendem" ;
+    :beradaDi :wil_kec-jembrana .
+:wil_kel-sading a :Desa ; :nama "Kelurahan Sading" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_kel-semarapura-kangin a :Desa ; :nama "Kelurahan Semarapura Kangin" ;
+    :beradaDi :wil_kec-klungkung .
+:wil_kel-semarapura-kauh a :Desa ; :nama "Kelurahan Semarapura Kauh" ;
+    :beradaDi :wil_kec-klungkung .
+:wil_kel-sempidi a :Desa ; :nama "Kelurahan Sempidi" ;
+    :beradaDi :wil_kec-mengwi .
+:wil_kel-tonja a :Desa ; :nama "Kelurahan Tonja" ;
+    :beradaDi :wil_kec-denpasar-utara .
+:wil_kab-badung a :KabupatenKota ; :nama "Kabupaten Badung" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-bangli a :KabupatenKota ; :nama "Kabupaten Bangli" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-buleleng a :KabupatenKota ; :nama "Kabupaten Buleleng" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-gianyar a :KabupatenKota ; :nama "Kabupaten Gianyar" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-jembrana a :KabupatenKota ; :nama "Kabupaten Jembrana" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-karangasem a :KabupatenKota ; :nama "Kabupaten Karangasem" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-klungkung a :KabupatenKota ; :nama "Kabupaten Klungkung" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-tabanan a :KabupatenKota ; :nama "Kabupaten Tabanan" ;
+    :beradaDi :wil_prov-bali .
+:wil_kab-denpasar a :KabupatenKota ; :nama "Kota Denpasar" ;
+    :beradaDi :wil_prov-bali .
+:wil_kec-abang a :Kecamatan ; :nama "Kecamatan Abang" ;
+    :beradaDi :wil_kab-karangasem .
+:wil_kec-abiansemal a :Kecamatan ; :nama "Kecamatan Abiansemal" ;
+    :beradaDi :wil_kab-badung .
+:wil_kec-bangli a :Kecamatan ; :nama "Kecamatan Bangli" ;
+    :beradaDi :wil_kab-bangli .
+:wil_kec-banjar a :Kecamatan ; :nama "Kecamatan Banjar" ;
+    :beradaDi :wil_kab-buleleng .
+:wil_kec-banjarangkan a :Kecamatan ; :nama "Kecamatan Banjarangkan" ;
+    :beradaDi :wil_kab-klungkung .
+:wil_kec-baturiti a :Kecamatan ; :nama "Kecamatan Baturiti" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-bebandem a :Kecamatan ; :nama "Kecamatan Bebandem" ;
+    :beradaDi :wil_kab-karangasem .
+:wil_kec-blahbatuh a :Kecamatan ; :nama "Kecamatan Blahbatuh" ;
+    :beradaDi :wil_kab-gianyar .
+:wil_kec-buleleng a :Kecamatan ; :nama "Kecamatan Buleleng" ;
+    :beradaDi :wil_kab-buleleng .
+:wil_kec-dawan a :Kecamatan ; :nama "Kecamatan Dawan" ;
+    :beradaDi :wil_kab-klungkung .
+:wil_kec-denpasar-selatan a :Kecamatan ; :nama "Kecamatan Denpasar Selatan" ;
+    :beradaDi :wil_kab-denpasar .
+:wil_kec-denpasar-timur a :Kecamatan ; :nama "Kecamatan Denpasar Timur" ;
+    :beradaDi :wil_kab-denpasar .
+:wil_kec-denpasar-utara a :Kecamatan ; :nama "Kecamatan Denpasar Utara" ;
+    :beradaDi :wil_kab-denpasar .
+:wil_kec-jembrana a :Kecamatan ; :nama "Kecamatan Jembrana" ;
+    :beradaDi :wil_kab-jembrana .
+:wil_kec-karangasem a :Kecamatan ; :nama "Kecamatan Karangasem" ;
+    :beradaDi :wil_kab-karangasem .
+:wil_kec-kerambitan a :Kecamatan ; :nama "Kecamatan Kerambitan" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-kintamani a :Kecamatan ; :nama "Kecamatan Kintamani" ;
+    :beradaDi :wil_kab-bangli .
+:wil_kec-klungkung a :Kecamatan ; :nama "Kecamatan Klungkung" ;
+    :beradaDi :wil_kab-klungkung .
+:wil_kec-kuta-selatan a :Kecamatan ; :nama "Kecamatan Kuta Selatan" ;
+    :beradaDi :wil_kab-badung .
+:wil_kec-manggis a :Kecamatan ; :nama "Kecamatan Manggis" ;
+    :beradaDi :wil_kab-karangasem .
+:wil_kec-marga a :Kecamatan ; :nama "Kecamatan Marga" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-melaya a :Kecamatan ; :nama "Kecamatan Melaya" ;
+    :beradaDi :wil_kab-jembrana .
+:wil_kec-mengwi a :Kecamatan ; :nama "Kecamatan Mengwi" ;
+    :beradaDi :wil_kab-badung .
+:wil_kec-negara a :Kecamatan ; :nama "Kecamatan Negara" ;
+    :beradaDi :wil_kab-jembrana .
+:wil_kec-nusa-penida a :Kecamatan ; :nama "Kecamatan Nusa Penida" ;
+    :beradaDi :wil_kab-klungkung .
+:wil_kec-payangan a :Kecamatan ; :nama "Kecamatan Payangan" ;
+    :beradaDi :wil_kab-gianyar .
+:wil_kec-penebel a :Kecamatan ; :nama "Kecamatan Penebel" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-petang a :Kecamatan ; :nama "Kecamatan Petang" ;
+    :beradaDi :wil_kab-badung .
+:wil_kec-pupuan a :Kecamatan ; :nama "Kecamatan Pupuan" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-selat a :Kecamatan ; :nama "Kecamatan Selat" ;
+    :beradaDi :wil_kab-karangasem .
+:wil_kec-sukasada a :Kecamatan ; :nama "Kecamatan Sukasada" ;
+    :beradaDi :wil_kab-buleleng .
+:wil_kec-sukawati a :Kecamatan ; :nama "Kecamatan Sukawati" ;
+    :beradaDi :wil_kab-gianyar .
+:wil_kec-tabanan a :Kecamatan ; :nama "Kecamatan Tabanan" ;
+    :beradaDi :wil_kab-tabanan .
+:wil_kec-tampaksiring a :Kecamatan ; :nama "Kecamatan Tampaksiring" ;
+    :beradaDi :wil_kab-gianyar .
+:wil_kec-ubud a :Kecamatan ; :nama "Kecamatan Ubud" ;
+    :beradaDi :wil_kab-gianyar .
+:wil_prov-bali a :Provinsi ; :nama "Provinsi Bali" .
+
+# ---- juru pelihara
+:org_a-a-ari-wirayuda a :JuruPelihara ; :nama "A. A. Ari Wirayuda" .
+:org_anak-agung-gede-oka-adnyana a :JuruPelihara ; :nama "Anak Agung Gede Oka Adnyana" .
+:org_i-dewa-gede-wirawan a :JuruPelihara ; :nama "I Dewa Gede Wirawan" .
+:org_i-gede-sumantara-satrya a :JuruPelihara ; :nama "I Gede Sumantara Satrya" .
+:org_i-gusti-komang-sudiarta a :JuruPelihara ; :nama "I Gusti Komang Sudiarta" .
+:org_i-kadek-suartama a :JuruPelihara ; :nama "I Kadek Suartama" .
+:org_i-ketut-ratnawan a :JuruPelihara ; :nama "I Ketut Ratnawan" .
+:org_i-ketut-sujaya a :JuruPelihara ; :nama "I Ketut Sujaya" .
+:org_i-ketut-suwena a :JuruPelihara ; :nama "I Ketut Suwena" .
+:org_i-komang-adiariasa a :JuruPelihara ; :nama "I Komang Adiariasa" .
+:org_i-made-sumarta a :JuruPelihara ; :nama "I Made Sumarta" .
+:org_i-made-sumarya a :JuruPelihara ; :nama "I Made Sumarya" .
+:org_i-made-sumiarta a :JuruPelihara ; :nama "I Made Sumiarta" .
+:org_i-made-widana a :JuruPelihara ; :nama "I Made Widana" .
+:org_i-nengah-anton a :JuruPelihara ; :nama "I Nengah Anton" .
+:org_i-nengah-puja-arta a :JuruPelihara ; :nama "I Nengah Puja Arta" .
+:org_i-nyoman-suka-adnyana a :JuruPelihara ; :nama "I Nyoman Suka Adnyana" .
+:org_i-putu-artha-yoga a :JuruPelihara ; :nama "I Putu Artha Yoga" .
+:org_i-wayan-eka-mahendrawan a :JuruPelihara ; :nama "I Wayan Eka Mahendrawan" .
+:org_i-wayan-gedet a :JuruPelihara ; :nama "I Wayan Gedet" .
+:org_i-wayan-suasta a :JuruPelihara ; :nama "I Wayan Suasta" .
+:org_i-wayan-sukasana a :JuruPelihara ; :nama "I Wayan Sukasana" .
+:org_i-wayan-sundra a :JuruPelihara ; :nama "I Wayan Sundra" .
+:org_i-wayan-wetera a :JuruPelihara ; :nama "I Wayan Wetera" .
+
+# ---- objek warisan budaya
+:obj_tenun-cepuk-rangrang a :DomainKerajinanTradisional ;
+    :nama "Tenun Cepuk Rangrang" ;
+    :beradaDi :wil_desa-pajukutan ;
+    :didokumentasikanDalam :lap_5979 ;
+    :alamatLengkap "Dusun Karang, Desa Pajukutan, Kecamatan Nusa Penida, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.7593366 ;
+    :bujur 115.5977123 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tenun-cepuk-rangrang/" ;
+    :idSumber "5979" .
+:obj_tradisi-kebo-dongol a :DomainAdatRitus ;
+    :nama "Tradisi Kebo Dongol" ;
+    :beradaDi :wil_desa-adat-kapal ;
+    :didokumentasikanDalam :lap_5962 ;
+    :alamatLengkap "Desa Adat Kapal, Kecamatan Mengwi, Kabupaten Badung, Provinsi Bali." ;
+    :lintang -8.5688254 ;
+    :bujur 115.1814573 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-kebo-dongol/" ;
+    :idSumber "5962" .
+:obj_cingkreman a :DomainAdatRitus ;
+    :nama "Cingkreman" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_5867 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/cingkreman/" ;
+    :idSumber "5867" .
+:obj_tradisi-amuk-amukan a :DomainAdatRitus ;
+    :nama "Tradisi Amuk-Amukan" ;
+    :beradaDi :wil_desa-padangbulia ;
+    :didokumentasikanDalam :lap_5668 ;
+    :alamatLengkap "Desa Padangbulia, Kecamatan Sukasada, Kabupaten Buleleng, Provinsi Bali" ;
+    :lintang -8.1645854 ;
+    :bujur 115.12666 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-amuk-amukan/" ;
+    :idSumber "5668" .
+:obj_tari-rejang-ayunan a :DomainSeniPertunjukan ;
+    :nama "Tari Rejang Ayunan" ;
+    :beradaDi :wil_desa-pupuan ;
+    :didokumentasikanDalam :lap_5809 ;
+    :alamatLengkap "Desa Pupuan, Kecamatan Pupuan, Kabupaten Tabanan, Provinsi Bali" ;
+    :lintang -8.3280902 ;
+    :bujur 115.0297338 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-rejang-ayunan/" ;
+    :idSumber "5809" .
+:obj_tari-baris-panah a :DomainSeniPertunjukan ;
+    :nama "Tari Baris Panah" ;
+    :beradaDi :wil_desa-kertha-mandala ;
+    :didokumentasikanDalam :lap_5623 ;
+    :alamatLengkap "Banjar Dinas Kangkaang, Desa Kertha Mandala, Kecamatan Abang, Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.3530585 ;
+    :bujur 115.6194027 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-baris-panah/" ;
+    :idSumber "5623" .
+:obj_usada-bali a :DomainPengetahuanAlam ;
+    :nama "Usada Bali" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_5615 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/usada-bali/" ;
+    :idSumber "5615" .
+:obj_tradisi-siat-yeh-banjar-teba a :DomainAdatRitus ;
+    :nama "Tradisi Siat Yeh Banjar Teba" ;
+    :beradaDi :wil_desa-adat-jimbaran ;
+    :didokumentasikanDalam :lap_5603 ;
+    :alamatLengkap "Banjar Teba, Desa Adat Jimbaran, Kecamatan Kuta Selatan, Kabupaten Badung, Provinsi Bali" ;
+    :lintang -8.7855882 ;
+    :bujur 115.1661257 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-siat-yeh-banjar-teba/" ;
+    :idSumber "5603" .
+:obj_gaya-lukisan-i-gusti-made-deblog a :DomainKerajinanTradisional ;
+    :nama "Gaya Lukisan I Gusti Made Deblog" ;
+    :beradaDi :wil_kab-denpasar ;
+    :didokumentasikanDalam :lap_5481 ;
+    :alamatLengkap "Kota Denpasar" ;
+    :lintang -8.6559348 ;
+    :bujur 115.2168231 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/gaya-lukisan-i-gusti-made-deblog/" ;
+    :idSumber "5481" .
+:obj_karya-pemijilan-ida-bhatara-sakti-ngerta-gumi a :DomainAdatRitus ;
+    :nama "Karya Pemijilan Ida Bhatara Sakti Ngerta Gumi" ;
+    :beradaDi :wil_desa-adat-selat ;
+    :didokumentasikanDalam :lap_5475 ;
+    :alamatLengkap "Desa Adat Selat, Kecamatan Selat, Kabupaten Karangasem, Provinsi Bali." ;
+    :lintang -8.4361355 ;
+    :bujur 115.474576 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/karya-pemijilan-ida-bhatara-sakti-ngerta-gumi/" ;
+    :idSumber "5475" .
+:obj_mengarak-sokok a :DomainAdatRitus ;
+    :nama "Mengarak Sokok" ;
+    :beradaDi :wil_desa-pegayaman ;
+    :didokumentasikanDalam :lap_5446 ;
+    :alamatLengkap "Desa Pegayaman, Kecamatan Sukasada, Kabupaten Buleleng, Provinsi Bali." ;
+    :lintang -8.2353071 ;
+    :bujur 115.1592718 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/mengarak-sokok/" ;
+    :idSumber "5446" .
+:obj_arak-bali a :DomainKerajinanTradisional ;
+    :nama "Arak Bali" ;
+    :beradaDi :wil_kab-karangasem ;
+    :didokumentasikanDalam :lap_4488 ;
+    :alamatLengkap "Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.3465933 ;
+    :bujur 115.5207358 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/arak-bali/" ;
+    :idSumber "4488" .
+:obj_barong-swari a :DomainSeniPertunjukan ;
+    :nama "Barong Swari" ;
+    :beradaDi :wil_desa-jumpai ;
+    :didokumentasikanDalam :lap_5416 ;
+    :alamatLengkap "Desa Jumpai, Kecamatan Klungkung, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.5727729 ;
+    :bujur 115.4170814 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/barong-swari/" ;
+    :idSumber "5416" .
+:obj_ngaben a :DomainAdatRitus ;
+    :nama "Ngaben" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_5401 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/ngaben/" ;
+    :idSumber "5401" .
+:obj_kerajinan-uyah-kusamba a :DomainKerajinanTradisional ;
+    :nama "Kerajinan Uyah Kusamba" ;
+    :beradaDi :wil_desa-kusamba ;
+    :didokumentasikanDalam :lap_5130 ;
+    :alamatLengkap "Desa Kusamba, Kecamatan Dawan, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.564497 ;
+    :bujur 115.4452197 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kerajinan-uyah-kusamba/" ;
+    :idSumber "5130" .
+:obj_kerajinan-gamelan a :DomainKerajinanTradisional ;
+    :nama "Kerajinan Gamelan" ;
+    :beradaDi :wil_desa-tihingan ;
+    :didokumentasikanDalam :lap_5067 ;
+    :alamatLengkap "Desa Tihingan, Kecamatan Banjarangkan, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.5395358 ;
+    :bujur 115.3874591 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kerajinan-gamelan/" ;
+    :idSumber "5067" .
+:obj_kerajinan-genta a :DomainKerajinanTradisional ;
+    :nama "Kerajinan Genta" ;
+    :beradaDi :wil_kel-semarapura-kauh ;
+    :didokumentasikanDalam :lap_5054 ;
+    :alamatLengkap "Desa Adat Budaga, Kelurahan Semarapura Kauh, Kecamatan Klungkung, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.5301953 ;
+    :bujur 115.394865 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kerajinan-genta/" ;
+    :idSumber "5054" .
+:obj_tenun-rangrang-nusa-penida a :DomainKerajinanTradisional ;
+    :nama "Tenun Rangrang Nusa Penida" ;
+    :beradaDi :wil_desa-pejukutan ;
+    :didokumentasikanDalam :lap_5048 ;
+    :alamatLengkap "Desa Pejukutan, Kecamatan Nusa Penida, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.7593366 ;
+    :bujur 115.5977123 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tenun-rangrang-nusa-penida/" ;
+    :idSumber "5048" .
+:obj_kerajinan-perak-celuk a :DomainKerajinanTradisional ;
+    :nama "Kerajinan Perak Celuk" ;
+    :beradaDi :wil_desa-celuk ;
+    :didokumentasikanDalam :lap_5024 ;
+    :alamatLengkap "Desa Celuk, Kecamatan Sukawati, Kabupaten Gianyar, Provinsi Bali" ;
+    :lintang -8.6017521 ;
+    :bujur 115.2733865 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kerajinan-perak-celuk/" ;
+    :idSumber "5024" .
+:obj_sampi-gerumbungan a :DomainSeniPertunjukan ;
+    :nama "Sampi Gerumbungan" ;
+    :beradaDi :wil_kab-buleleng ;
+    :didokumentasikanDalam :lap_5005 ;
+    :alamatLengkap "Kabupaten Buleleng, Provinsi Bali" ;
+    :lintang -8.1213758 ;
+    :bujur 115.0781804 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/sampi-gerumbungan/" ;
+    :idSumber "5005" .
+:obj_jaja-laklak a :DomainKerajinanTradisional ;
+    :nama "Jaja Laklak" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_4358 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/jaja-laklak/" ;
+    :idSumber "4358" .
+:obj_tari-rejang-gede a :DomainAdatRitus ;
+    :nama "Tari Rejang Gede" ;
+    :beradaDi :wil_desa-bebandem ;
+    :didokumentasikanDalam :lap_4989 ;
+    :alamatLengkap "Banjar Adat Tihingan, Desa Bebandem, Kecamatan Bebandem, Kabupaten Karangasem, Provinsi Bali." ;
+    :lintang -8.43892 ;
+    :bujur 115.563301 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-rejang-gede/" ;
+    :idSumber "4989" .
+:obj_bumbung-kepyak a :DomainSeniPertunjukan ;
+    :nama "Bumbung Kepyak" ;
+    :beradaDi :wil_kel-pendem ;
+    :didokumentasikanDalam :lap_4840 ;
+    :alamatLengkap "Lingkungan Dewasana, Kelurahan Pendem, Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.2922644 ;
+    :bujur 114.6400737 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/bumbung-kepyak/" ;
+    :idSumber "4840" .
+:obj_tenun-cagcag a :DomainKerajinanTradisional ;
+    :nama "Tenun Cagcag" ;
+    :beradaDi :wil_kab-jembrana ;
+    :didokumentasikanDalam :lap_4833 ;
+    :alamatLengkap "Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.3233438 ;
+    :bujur 114.6667939 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tenun-cagcag/" ;
+    :idSumber "4833" .
+:obj_layangan-tradisional-bali a :DomainKerajinanTradisional ;
+    :nama "Layangan Tradisional Bali" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_4755 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/layangan-tradisional-bali/" ;
+    :idSumber "4755" .
+:obj_hari-suci-nyepi a :DomainAdatRitus ;
+    :nama "Hari Suci Nyepi" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_4748 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/hari-suci-nyepi/" ;
+    :idSumber "4748" .
+:obj_kendang-mebarung a :DomainSeniPertunjukan ;
+    :nama "Kendang Mebarung" ;
+    :beradaDi :wil_kab-jembrana ;
+    :didokumentasikanDalam :lap_4696 ;
+    :alamatLengkap "Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.3233438 ;
+    :bujur 114.6667939 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kendang-mebarung/" ;
+    :idSumber "4696" .
+:obj_jukut-gonda a :DomainPengetahuanAlam ;
+    :nama "Jukut Gonda" ;
+    :beradaDi :wil_kab-tabanan ;
+    :didokumentasikanDalam :lap_4663 ;
+    :alamatLengkap "Kabupaten Tabanan, Provinsi Bali" ;
+    :lintang -8.5375566 ;
+    :bujur 115.1246918 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/jukut-gonda/" ;
+    :idSumber "4663" .
+:obj_megandu a :DomainAdatRitus ;
+    :nama "Megandu" ;
+    :beradaDi :wil_desa-dauh-puri-marga ;
+    :didokumentasikanDalam :lap_4657 ;
+    :alamatLengkap "Banjar Ole, Desa Dauh Puri Marga, Kecamatan Marga, Kabupaten Tabanan, Provinsi Bali." ;
+    :lintang -8.4705766 ;
+    :bujur 115.1591953 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/megandu/" ;
+    :idSumber "4657" .
+:obj_nganten-masal-pengotan-bangli a :DomainAdatRitus ;
+    :nama "Nganten Masal Pengotan Bangli" ;
+    :beradaDi :wil_desa-adat-pengotan ;
+    :didokumentasikanDalam :lap_4648 ;
+    :alamatLengkap "Desa Adat Pengotan, Kecamatan Bangli, Kabupaten Bangli, Provinsi Bali." ;
+    :lintang -8.3223227 ;
+    :bujur 115.3607966 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/nganten-masal-pengotan-bangli/" ;
+    :idSumber "4648" .
+:obj_mejaran-jaran a :DomainAdatRitus ;
+    :nama "Mejaran-jaran" ;
+    :beradaDi :wil_desa-banyuning ;
+    :didokumentasikanDalam :lap_4636 ;
+    :alamatLengkap "Desa Banyuning, Kecamatan Buleleng, Kabupaten Buleleng, Provinsi Bali" ;
+    :lintang -8.1159153 ;
+    :bujur 115.1029403 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/mejaran-jaran/" ;
+    :idSumber "4636" .
+:obj_loloh-cemcem a :DomainKerajinanTradisional ;
+    :nama "Loloh Cemcem" ;
+    :beradaDi :wil_desa-adat-penglipuran ;
+    :didokumentasikanDalam :lap_4617 ;
+    :alamatLengkap "Desa Adat Penglipuran, Kecamatan Bangli, Kabupaten Bangli, Provinsi Bali" ;
+    :lintang -8.4225039 ;
+    :bujur 115.3597531 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/loloh-cemcem/" ;
+    :idSumber "4617" .
+:obj_uyah-amed a :DomainKerajinanTradisional ;
+    :nama "Uyah Amed" ;
+    :beradaDi :wil_desa-amed ;
+    :didokumentasikanDalam :lap_4577 ;
+    :alamatLengkap "Desa Amed, Kecamatan Abang, Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.3354249 ;
+    :bujur 115.6576354 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/uyah-amed/" ;
+    :idSumber "4577" .
+:obj_pura-puseh-kangin-carangsari a :BangunanCagarBudaya , :PuraPuseh , :CagarBudayaKabupatenKota ;
+    :nama "Pura Puseh Kangin Carangsari" ;
+    :beradaDi :wil_desa-carangsari ;
+    :memilikiJuruPelihara :org_i-wayan-sundra ;
+    :didokumentasikanDalam :lap_4567 ;
+    :alamatLengkap "Banjar Senapan, Desa Carangsari, Kecamatan Petang, Kabupaten Carangsari, Bali" ;
+    :lintang -8.4468886 ;
+    :bujur 115.2220732 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-puseh-kangin-carangsari/" ;
+    :idSumber "4567" .
+:obj_pura-dalem-surya a :BangunanCagarBudaya , :PuraDalem , :CagarBudayaKabupatenKota ;
+    :nama "Pura Dalem Surya" ;
+    :beradaDi :wil_desa-sembung ;
+    :didokumentasikanDalam :lap_4558 ;
+    :alamatLengkap "Desa Adat Sembung Sobangan, Desa Sembung, Kec. Mengwi, Kab. Badung, Bali" ;
+    :lintang -8.472848 ;
+    :bujur 115.1937105 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-dalem-surya/" ;
+    :idSumber "4558" .
+:obj_pura-dalem-sarin-bwana a :BangunanCagarBudaya , :PuraDalem , :CagarBudayaKabupatenKota ;
+    :nama "Pura Dalem Sarin Bwana" ;
+    :beradaDi :wil_kel-jimbaran ;
+    :didokumentasikanDalam :lap_4553 ;
+    :alamatLengkap "Kelurahan Jimbaran, Kec. Kuta Selatan, Kab. Badung, Bali" ;
+    :lintang -8.7941984 ;
+    :bujur 115.154356 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-dalem-sarin-bwana/" ;
+    :idSumber "4553" .
+:obj_nyepi-segara a :DomainAdatRitus ;
+    :nama "Nyepi Segara" ;
+    :beradaDi :wil_desa-kusamba ;
+    :didokumentasikanDalam :lap_4533 ;
+    :alamatLengkap "Desa Kusamba, Kecamatan Dawan, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.564497 ;
+    :bujur 115.4452197 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/nyepi-segara/" ;
+    :idSumber "4533" .
+:obj_petirtaan-pura-penataran-agung-bukian a :StrukturCagarBudaya , :CagarBudayaKabupatenKota ;
+    :nama "Petirtaan Pura Penataran Agung Bukian" ;
+    :beradaDi :wil_desa-pelaga ;
+    :didokumentasikanDalam :lap_4515 ;
+    :alamatLengkap "Desa Adat Bukian, Desa Pelaga, Kec. Petang, Kab. Badung, Bali" ;
+    :lintang -8.3116819 ;
+    :bujur 115.2252623 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/petirtaan-pura-penataran-agung-bukian/" ;
+    :idSumber "4515" .
+:obj_pura-desa-lan-puseh-sibanggede a :BangunanCagarBudaya , :PuraDesa , :PuraPuseh , :CagarBudayaKabupatenKota ;
+    :nama "Pura Desa Lan Puseh Sibanggede" ;
+    :beradaDi :wil_desa-sibang-gede ;
+    :didokumentasikanDalam :lap_4473 ;
+    :alamatLengkap "Desa Sibang Gede, Kec. Abiansemal, Kab. Badung, Bali" ;
+    :lintang -8.5790444 ;
+    :bujur 115.2175672 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-desa-lan-puseh-sibanggede/" ;
+    :idSumber "4473" .
+:obj_pura-luwur-gunung-kukus-gwa-gong a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luwur Gunung Kukus Gwa Gong" ;
+    :beradaDi :wil_kel-jimbaran ;
+    :didokumentasikanDalam :lap_4464 ;
+    :alamatLengkap "Jalan Goa Gong, Kelurahan Jimbaran, Kecamatan Kuta Selatan, Kabupaten Badung, Bali" ;
+    :lintang -8.8061773 ;
+    :bujur 115.176391 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luwur-gunung-kukus-gwa-gong/" ;
+    :idSumber "4464" .
+:obj_kuliner-tradisional-topot-peliatan a :DomainKerajinanTradisional ;
+    :nama "Kuliner Tradisional Topot Peliatan" ;
+    :beradaDi :wil_desa-peliatan ;
+    :didokumentasikanDalam :lap_4456 ;
+    :alamatLengkap "Desa Peliatan, Kecamatan Ubud, Kabupaten Gianyar, Provinsi Bali" ;
+    :lintang -8.5237693 ;
+    :bujur 115.2683059 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kuliner-tradisional-topot-peliatan/" ;
+    :idSumber "4456" .
+:obj_pura-kahyangan-jagat-dalem-solo a :BangunanCagarBudaya , :PuraKahyanganJagat , :CagarBudayaKabupatenKota ;
+    :nama "Pura Kahyangan Jagat Dalem Solo" ;
+    :beradaDi :wil_desa-sedang ;
+    :memilikiJuruPelihara :org_i-ketut-suwena ;
+    :didokumentasikanDalam :lap_4440 ;
+    :alamatLengkap "Dusun Aseman, Desa Sedang, Kecamatan Abiansemal, Kabupaten Badung, Bali" ;
+    :lintang -8.5761154 ;
+    :bujur 115.2341252 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-kahyangan-jagat-dalem-solo/" ;
+    :idSumber "4440" .
+:obj_tari-daa-malom a :DomainSeniPertunjukan ;
+    :nama "Tari Daa Malom" ;
+    :beradaDi :wil_desa-adat-ngis ;
+    :didokumentasikanDalam :lap_4434 ;
+    :alamatLengkap "Desa Adat Ngis, Kecamatan Manggis, Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.4729765 ;
+    :bujur 115.5473838 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-daa-malom/" ;
+    :idSumber "4434" .
+:obj_tradisi-melukat a :DomainTradisiLisan ;
+    :nama "Tradisi Melukat" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_4420 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-melukat/" ;
+    :idSumber "4420" .
+:obj_pura-kereban-langit a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Kereban Langit" ;
+    :beradaDi :wil_kel-sading ;
+    :didokumentasikanDalam :lap_4378 ;
+    :alamatLengkap "Banjar Pekandelan, Kelurahan Sading, Kecamatan Mengwi, Kabupaten Badung, Bali" ;
+    :lintang -8.5981073 ;
+    :bujur 115.1912694 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-kereban-langit/" ;
+    :idSumber "4378" .
+:obj_pura-luhur-giri-kusuma a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Giri Kusuma" ;
+    :beradaDi :wil_desa-blahkiuh ;
+    :didokumentasikanDalam :lap_4370 ;
+    :alamatLengkap "Jalan Ciung Wanara No.27, Desa Blahkiuh, Kecamatan Abiansemal, Kabupaten Badung, Bali" ;
+    :lintang -8.5128862 ;
+    :bujur 115.2099213 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-giri-kusuma/" ;
+    :idSumber "4370" .
+:obj_mebayang-bayang a :DomainAdatRitus ;
+    :nama "Mebayang-Bayang" ;
+    :beradaDi :wil_desa-aan ;
+    :didokumentasikanDalam :lap_4352 ;
+    :alamatLengkap "Desa Adat Sengkiding, Desa Aan, Kecamatan Banjarangkan, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.5051726 ;
+    :bujur 115.3784584 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/mebayang-bayang/" ;
+    :idSumber "4352" .
+:obj_pura-luhur-uluwatu a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Uluwatu" ;
+    :beradaDi :wil_desa-pecatu ;
+    :didokumentasikanDalam :lap_4345 ;
+    :alamatLengkap "Desa Pecatu, Kecamatan Kuta Selatan, Kabupaten Badung, Bali" ;
+    :lintang -8.8291432 ;
+    :bujur 115.0849069 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-uluwatu/" ;
+    :idSumber "4345" .
+:obj_pura-purusada-kapal a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Purusada Kapal" ;
+    :beradaDi :wil_kel-kapal ;
+    :didokumentasikanDalam :lap_4337 ;
+    :alamatLengkap "Jalan Soka No.8, Kelurahan Kapal, Kecamatan Mengwi, Kabupaten Badung, Bali" ;
+    :lintang -8.5698507 ;
+    :bujur 115.1783913 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-purusada-kapal/" ;
+    :idSumber "4337" .
+:obj_baris-sumbu-desa-adat-semanik a :DomainAdatRitus ;
+    :nama "Baris Sumbu Desa Adat Semanik" ;
+    :beradaDi :wil_desa-pelaga ;
+    :didokumentasikanDalam :lap_4318 ;
+    :alamatLengkap "Banjar Semanik, Desa Pelaga, Kecamatan Petang, Kabupaten Badung, Provinsi Bali" ;
+    :lintang -8.2916958 ;
+    :bujur 115.2185573 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/baris-sumbu-desa-adat-semanik/" ;
+    :idSumber "4318" .
+:obj_pura-saih a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Saih" ;
+    :beradaDi :wil_kel-lukluk ;
+    :didokumentasikanDalam :lap_4291 ;
+    :alamatLengkap "Jalan Raya Lukluk Denpasar-Gilimanuk, Kelurahan Lukluk, Kecamatan Mengwi, Kabupaten Badung, Bali" ;
+    :lintang -8.5881326 ;
+    :bujur 115.1872189 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-saih/" ;
+    :idSumber "4291" .
+:obj_pura-selonding a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Selonding" ;
+    :beradaDi :wil_desa-pecatu ;
+    :didokumentasikanDalam :lap_4282 ;
+    :alamatLengkap "Banjar Kangin, Desa Pecatu, Kecamatan Kuta Selatan, Kabupaten Badung, Bali" ;
+    :lintang -8.8440016 ;
+    :bujur 115.1156606 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-selonding/" ;
+    :idSumber "4282" .
+:obj_pura-taman-ayun a :BangunanCagarBudaya , :Pura , :CagarBudayaNasional ;
+    :nama "Pura Taman Ayun" ;
+    :beradaDi :wil_desa-mengwi ;
+    :memilikiJuruPelihara :org_i-made-sumarya ;
+    :memilikiJuruPelihara :org_i-ketut-sujaya ;
+    :didokumentasikanDalam :lap_4268 ;
+    :alamatLengkap "Jl. Ayodya No.10, Mengwi, Kec. Mengwi, Kabupaten Badung, Bali 80351" ;
+    :lintang -8.5418425 ;
+    :bujur 115.1724843 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-taman-ayun/" ;
+    :idSumber "4268" .
+:obj_candi-tebing-gunung-kawi a :BangunanCagarBudaya , :CagarBudayaKabupatenKota ;
+    :nama "Candi Tebing Gunung Kawi" ;
+    :beradaDi :wil_desa-tampaksiring ;
+    :memilikiJuruPelihara :org_i-wayan-eka-mahendrawan ;
+    :memilikiJuruPelihara :org_i-made-sumiarta ;
+    :memilikiJuruPelihara :org_i-made-widana ;
+    :didokumentasikanDalam :lap_4259 ;
+    :alamatLengkap "Dusun Penaka, Desa Tampaksiring, Kecamatan Tampaksiring, Kabupaten Gianyar, Bali" ;
+    :lintang -8.4230656 ;
+    :bujur 115.3123232 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/candi-tebing-gunung-kawi/" ;
+    :idSumber "4259" .
+:obj_pura-kebo-edan a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Kebo Edan" ;
+    :beradaDi :wil_desa-pejeng ;
+    :memilikiJuruPelihara :org_i-wayan-gedet ;
+    :didokumentasikanDalam :lap_4221 ;
+    :alamatLengkap "Jalan Raya Tampaksiring, Desa Pejeng, Kecamatan Tampaksiring, Kabupaten Gianyar, Bali" ;
+    :lintang -8.5177594 ;
+    :bujur 115.2926356 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-kebo-edan/" ;
+    :idSumber "4221" .
+:obj_pura-masceti-sanding a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Masceti Sanding" ;
+    :beradaDi :wil_desa-sanding ;
+    :didokumentasikanDalam :lap_4206 ;
+    :alamatLengkap "Desa Sanding, Kec. Tampaksiring, Kab. Gianyar, Bali" ;
+    :lintang -8.4625755 ;
+    :bujur 115.3037351 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-masceti-sanding/" ;
+    :idSumber "4206" .
+:obj_pura-mengening a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Mengening" ;
+    :beradaDi :wil_desa-manukaya ;
+    :memilikiJuruPelihara :org_i-wayan-suasta ;
+    :didokumentasikanDalam :lap_4198 ;
+    :alamatLengkap "Banjar Saraseda, Desa Manukaya, Kecamatan Tampaksiring, Kabupaten Gianyar, Bali" ;
+    :lintang -8.4200247 ;
+    :bujur 115.3120268 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-mengening/" ;
+    :idSumber "4198" .
+:obj_baris-kekupu-banjar-lebah a :DomainSeniPertunjukan ;
+    :nama "Baris Kekupu Banjar Lebah" ;
+    :beradaDi :wil_desa-sumerta-kaja ;
+    :didokumentasikanDalam :lap_4190 ;
+    :alamatLengkap "Banjar Lebah, Desa Sumerta Kaja, Kecamatan Denpasar Timur, Kota Denpasar" ;
+    :lintang -8.6549007 ;
+    :bujur 115.229568 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/baris-kekupu-banjar-lebah/" ;
+    :idSumber "4190" .
+:obj_aci-sanghyang-grodog a :DomainSeniPertunjukan ;
+    :nama "Aci Sanghyang Grodog" ;
+    :beradaDi :wil_desa-adat-lembongan ;
+    :didokumentasikanDalam :lap_4035 ;
+    :alamatLengkap "Desa Adat Lembongan, Kecamatan Nusa Penida, Kabupaten Klungkung, Provinsi Bali." ;
+    :lintang -8.674944 ;
+    :bujur 115.444901 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/aci-sanghyang-grodog/" ;
+    :idSumber "4035" .
+:obj_siat-api-desa-adat-duda a :DomainAdatRitus ;
+    :nama "Siat Api Desa Adat Duda" ;
+    :beradaDi :wil_desa-selat-duda ;
+    :didokumentasikanDalam :lap_3967 ;
+    :alamatLengkap "Desa Selat Duda, Kecamatan Selat, Kabupaten Karangasem, Provinsi Bali." ;
+    :lintang -8.446894 ;
+    :bujur 115.4881626 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/siat-api-desa-adat-duda/" ;
+    :idSumber "3967" .
+:obj_bungbung-gebyog a :DomainSeniPertunjukan ;
+    :nama "Bungbung Gebyog" ;
+    :beradaDi :wil_desa-dangin-tukadaya ;
+    :didokumentasikanDalam :lap_3878 ;
+    :alamatLengkap "Desa Dangin Tukadaya, Kecamatan Jembrana, Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.3620638 ;
+    :bujur 114.6485551 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/bungbung-gebyog/" ;
+    :idSumber "3878" .
+:obj_pura-puseh-sanding a :BangunanCagarBudaya , :PuraPuseh , :CagarBudayaKabupatenKota ;
+    :nama "Pura Puseh Sanding" ;
+    :beradaDi :wil_desa-sanding ;
+    :didokumentasikanDalam :lap_3872 ;
+    :alamatLengkap "Desa Sanding, Kecamatan Tampaksiring, Kabupaten Gianyar, Bali." ;
+    :lintang -8.4595445 ;
+    :bujur 115.3022826 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-puseh-sanding/" ;
+    :idSumber "3872" .
+:obj_male a :DomainAdatRitus ;
+    :nama "Male" ;
+    :beradaDi :wil_kel-loloan-timur ;
+    :didokumentasikanDalam :lap_3830 ;
+    :alamatLengkap "Kelurahan Loloan Timur, Kecamatan Jembrana, Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.3729349 ;
+    :bujur 114.6237437 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/male/" ;
+    :idSumber "3830" .
+:obj_pura-tirta-empul a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Tirta Empul" ;
+    :beradaDi :wil_desa-manukaya ;
+    :memilikiJuruPelihara :org_anak-agung-gede-oka-adnyana ;
+    :didokumentasikanDalam :lap_3801 ;
+    :alamatLengkap "Jl. Tirta, Desa Manukaya, Kecamatan Tampaksiring, Kabupaten Gianyar, Bali" ;
+    :lintang -8.4156589 ;
+    :bujur 115.3153284 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-tirta-empul/" ;
+    :idSumber "3801" .
+:obj_berko a :DomainSeniPertunjukan ;
+    :nama "Berko" ;
+    :beradaDi :wil_kel-pendem ;
+    :didokumentasikanDalam :lap_3788 ;
+    :alamatLengkap "Lingkungan Pancardawa, Kelurahan Pendem, Kecamatan Jembrana, Kabupaten Jembarana, Provinsi Bali." ;
+    :lintang -8.2922644 ;
+    :bujur 114.6400737 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/berko/" ;
+    :idSumber "3788" .
+:obj_sate-lilit a :DomainKerajinanTradisional ;
+    :nama "Sate Lilit" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_3739 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/sate-lilit/" ;
+    :idSumber "3739" .
+:obj_kuburan-prasejarah-manikliyu a :SitusCagarBudaya , :CagarBudayaProvinsi ;
+    :nama "Kuburan Prasejarah Manikliyu" ;
+    :beradaDi :wil_desa-manikliyu ;
+    :memilikiJuruPelihara :org_i-nengah-anton ;
+    :didokumentasikanDalam :lap_3732 ;
+    :alamatLengkap "Br Adat Manikliyu, Desa Manikliyu, Kec. Kintamani, Kab. Bangli" ;
+    :lintang -8.2916803 ;
+    :bujur 115.2873072 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kuburan-prasejarah-manikliyu/" ;
+    :idSumber "3732" .
+:obj_lontar-bali a :DomainPengetahuanAlam ;
+    :nama "Lontar Bali" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_3687 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/lontar-bali/" ;
+    :idSumber "3687" .
+:obj_nangluk-merana a :DomainAdatRitus ;
+    :nama "Nangluk Merana" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_3607 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/nangluk-merana/" ;
+    :idSumber "3607" .
+:obj_tari-canglongleng a :DomainSeniPertunjukan ;
+    :nama "Tari Canglongleng" ;
+    :beradaDi :wil_kec-karangasem ;
+    :didokumentasikanDalam :lap_3579 ;
+    :alamatLengkap "Dusun Dukuh Penaban, Kecamatan Karangasem, Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.4191663 ;
+    :bujur 115.6152949 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-canglongleng/" ;
+    :idSumber "3579" .
+:obj_kain-tenun-loloan a :DomainKerajinanTradisional ;
+    :nama "Kain Tenun Loloan" ;
+    :beradaDi :wil_desa-loloan ;
+    :didokumentasikanDalam :lap_3509 ;
+    :alamatLengkap "Desa Loloan, Kecamatan Negara, Kabupaten Jembrana, Provinsi Bali." ;
+    :lintang -8.3729349 ;
+    :bujur 114.6237437 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/kain-tenun-loloan/" ;
+    :idSumber "3509" .
+:obj_pura-kehen a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Kehen" ;
+    :beradaDi :wil_kel-cempaga ;
+    :didokumentasikanDalam :lap_3469 ;
+    :alamatLengkap "Jl. Sriwijaya Kelurahan Cempaga, Kecamatan Bangli, Kabupaten Bangli, Bali" ;
+    :lintang -8.4418777 ;
+    :bujur 115.3598751 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-kehen/" ;
+    :idSumber "3469" .
+:obj_payas-dirga a :DomainKerajinanTradisional ;
+    :nama "Payas Dirga" ;
+    :beradaDi :wil_kab-jembrana ;
+    :didokumentasikanDalam :lap_3464 ;
+    :alamatLengkap "Kabupaten Jembrana, Provinsi Bali" ;
+    :lintang -8.3233438 ;
+    :bujur 114.6667939 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/payas-dirga/" ;
+    :idSumber "3464" .
+:obj_gending-ancag-ancagan a :DomainSeniPertunjukan ;
+    :nama "Gending Ancag-Ancagan" ;
+    :beradaDi :wil_desa-adat-kesiman ;
+    :didokumentasikanDalam :lap_3457 ;
+    :alamatLengkap "Desa Adat Kesiman, Denpasar Timur, Kota Denpasar, Provinsi Bali" ;
+    :lintang -8.6597511 ;
+    :bujur 115.2570869 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/gending-ancag-ancagan/" ;
+    :idSumber "3457" .
+:obj_karya-alilitan a :DomainAdatRitus ;
+    :nama "Karya Alilitan" ;
+    :beradaDi :wil_desa-munduk ;
+    :didokumentasikanDalam :lap_3350 ;
+    :alamatLengkap "Desa Munduk, Kecamatan Banjar, Kabupaten Buleleng, Provinsi Bali" ;
+    :lintang -8.2664396 ;
+    :bujur 115.0543384 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/karya-alilitan/" ;
+    :idSumber "3350" .
+:obj_baris-gede-telek a :DomainAdatRitus ;
+    :nama "Baris Gede Telek" ;
+    :beradaDi :wil_desa-sanur ;
+    :didokumentasikanDalam :lap_3421 ;
+    :alamatLengkap "Jalan Hang Tuah, Desa Sanur, Kecamatan Denpasar Selatan, Kota Denpasar, Provinsi Bali" ;
+    :lintang -8.6744325 ;
+    :bujur 115.2543192 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/baris-gede-telek/" ;
+    :idSumber "3421" .
+:obj_masjid-agung-jami-singaraja a :BangunanCagarBudaya , :Masjid , :CagarBudayaKabupatenKota ;
+    :nama "Masjid Agung Jami’ Singaraja" ;
+    :beradaDi :wil_kel-kampung-kajanan ;
+    :didokumentasikanDalam :lap_3423 ;
+    :alamatLengkap "Jl. Imam Bonjol No.65, Kelurahan Kampung Kajanan, Kecamatan Buleleng, Kabupaten Buleleng, Bali" ;
+    :lintang -8.1058242 ;
+    :bujur 115.0894062 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/masjid-agung-jami-singaraja/" ;
+    :idSumber "3423" .
+:obj_gandrung-bangunurip a :DomainAdatRitus ;
+    :nama "Gandrung Bangunurip" ;
+    :beradaDi :wil_desa-batukandik ;
+    :didokumentasikanDalam :lap_3415 ;
+    :alamatLengkap "Banjar Bangunurip, Desa Batukandik, Kecamatan Nusa Penida, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.7565854 ;
+    :bujur 115.5347743 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/gandrung-bangunurip/" ;
+    :idSumber "3415" .
+:obj_meprani a :DomainAdatRitus ;
+    :nama "Meprani" ;
+    :beradaDi :wil_desa-banjarangkan ;
+    :didokumentasikanDalam :lap_3397 ;
+    :alamatLengkap "Banjar Adat Nesa, Desa Banjarangkan, Kecamatan Banjarangkan, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.5493826 ;
+    :bujur 115.3672466 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/meprani/" ;
+    :idSumber "3397" .
+:obj_rumah-nyoman-rai-srimben a :BangunanCagarBudaya , :RumahTinggal , :CagarBudayaKabupatenKota ;
+    :nama "Rumah Nyoman Rai Srimben" ;
+    :beradaDi :wil_kel-paket-agung ;
+    :didokumentasikanDalam :lap_3400 ;
+    :alamatLengkap "Dsn. Bale Agung, Jl. Gunung Batur No.24 Singaraja, Kelurahan Paket Agung, Kecamatan Buleleng, Kabupaten Buleleng, Bali" ;
+    :lintang -8.1268734 ;
+    :bujur 115.0968149 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/rumah-nyoman-rai-srimben/" ;
+    :idSumber "3400" .
+:obj_gamelan-gambang-desa-tangkas a :DomainSeniPertunjukan ;
+    :nama "Gamelan Gambang Desa Tangkas" ;
+    :beradaDi :wil_desa-tangkas ;
+    :didokumentasikanDalam :lap_3387 ;
+    :alamatLengkap "Desa Tangkas, Kecamatan Klungkung, Kabupaten Klungkung, Provinsi Bali" ;
+    :lintang -8.5609056 ;
+    :bujur 115.4244865 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/gamelan-gambang-desa-tangkas/" ;
+    :idSumber "3387" .
+:obj_manusia-prasejarah-gilimanuk a :SitusCagarBudaya , :CagarBudayaKabupatenKota ;
+    :nama "Manusia Prasejarah Gilimanuk" ;
+    :beradaDi :wil_kel-gilimanuk ;
+    :memilikiJuruPelihara :org_i-kadek-suartama ;
+    :didokumentasikanDalam :lap_3366 ;
+    :alamatLengkap "Kawasan Pantai Gilimanuk, Kelurahan Gilimanuk, Kecamatan Melaya, Kabupaten Jembrana, Bali" ;
+    :lintang -8.1676768 ;
+    :bujur 114.4406435 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/manusia-prasejarah-gilimanuk/" ;
+    :idSumber "3366" .
+:obj_taman-sukasada a :BangunanCagarBudaya , :CagarBudayaKabupatenKota ;
+    :nama "Taman Sukasada" ;
+    :beradaDi :wil_desa-tumbu ;
+    :memilikiJuruPelihara :org_i-made-sumarta ;
+    :didokumentasikanDalam :lap_3342 ;
+    :alamatLengkap "Jalan Raya Ujung Hyang, Desa Tumbu, Kecamatan Karangasem, Kabupaten Karangasem, Bali" ;
+    :lintang -8.4630811 ;
+    :bujur 115.6306692 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/taman-sukasada/" ;
+    :idSumber "3342" .
+:obj_barong-brutuk a :DomainAdatRitus ;
+    :nama "Barong Brutuk" ;
+    :beradaDi :wil_desa-trunyan ;
+    :didokumentasikanDalam :lap_3252 ;
+    :alamatLengkap "Desa Trunyan, Kecamatan Kintamani, Kabupaten Bangli, Provinsi Bali" ;
+    :lintang -8.2572152 ;
+    :bujur 115.4318914 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/barong-brutuk/" ;
+    :idSumber "3252" .
+:obj_pura-dasar-bhuana-gelgel a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Dasar Bhuana Gelgel" ;
+    :beradaDi :wil_desa-gelgel ;
+    :didokumentasikanDalam :lap_3220 ;
+    :alamatLengkap "Desa Gelgel, Kec. Klungkung, Kab. Klungkung, Bali" ;
+    :lintang -8.5559378 ;
+    :bujur 115.4080172 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-dasar-bhuana-gelgel/" ;
+    :idSumber "3220" .
+:obj_pura-bukit-samong a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Bukit Samong" ;
+    :beradaDi :wil_desa-dawan ;
+    :didokumentasikanDalam :lap_3208 ;
+    :alamatLengkap "Dusun Dawan Kelod, Br Delod Buung, Desa Dawan, Kec. Dawan, Kab. Klungklung, Bali" ;
+    :lintang -8.5466573 ;
+    :bujur 115.4432828 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-bukit-samong/" ;
+    :idSumber "3208" .
+:obj_tari-baris-kekuwung a :DomainAdatRitus ;
+    :nama "Tari Baris Kekuwung" ;
+    :beradaDi :wil_desa-sandakan ;
+    :didokumentasikanDalam :lap_3195 ;
+    :alamatLengkap "Desa Sandakan, Kecamatan Petang, Kabupaten Badung, Provinsi Bali" ;
+    :lintang -8.3573865 ;
+    :bujur 115.2284393 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-baris-kekuwung/" ;
+    :idSumber "3195" .
+:obj_pura-puseh-sari a :BangunanCagarBudaya , :PuraPuseh , :CagarBudayaKabupatenKota ;
+    :nama "Pura Puseh Sari" ;
+    :beradaDi :wil_desa-aan ;
+    :didokumentasikanDalam :lap_3188 ;
+    :alamatLengkap "Dusun Swelagiri Banjar Babakan, Desa Aan, Kecamatan Banjarangkan,Kab Klungkung, Bali" ;
+    :lintang -8.4965633 ;
+    :bujur 115.37581 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-puseh-sari/" ;
+    :idSumber "3188" .
+:obj_pura-taman-sari a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Taman Sari" ;
+    :beradaDi :wil_kel-semarapura-kangin ;
+    :memilikiJuruPelihara :org_i-dewa-gede-wirawan ;
+    :didokumentasikanDalam :lap_3178 ;
+    :alamatLengkap "Br. Sengguhan, Kelurahan Semarapura Kangin, Kec. Klungkung, Kab. Klungkung, Bali" ;
+    :lintang -8.5323602 ;
+    :bujur 115.4075017 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-taman-sari/" ;
+    :idSumber "3178" .
+:obj_pura-blanjong a :BangunanCagarBudaya , :Pura , :CagarBudayaProvinsi ;
+    :nama "Pura Blanjong" ;
+    :beradaDi :wil_desa-sanur-kauh ;
+    :didokumentasikanDalam :lap_3167 ;
+    :alamatLengkap "Jl.Blanjong, Br.Blanjong, Desa Adat Intaran, Desa Sanur Kauh, Kec. Denpasar Selatan, Kota Denpasar, Bali" ;
+    :lintang -8.7059093 ;
+    :bujur 115.2541403 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-blanjong/" ;
+    :idSumber "3167" .
+:obj_prasasti-blanjong a :BendaCagarBudaya , :CagarBudayaNasional ;
+    :nama "Prasasti Blanjong" ;
+    :didokumentasikanDalam :lap_3157 ;
+    :alamatLengkap "Jl.Blanjong, Br.Blanjong, Desa Adat Intaran, Desa Sanur Kauh, Kec. Denpasar Selatan, Kota Denpasar, Bali" ;
+    :lintang -8.7060437 ;
+    :bujur 115.2542012 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/prasasti-blanjong/" ;
+    :idSumber "3157" .
+:obj_hotel-inna-bali-heritage a :BangunanCagarBudaya , :Hotel , :CagarBudayaKabupatenKota ;
+    :nama "Hotel Inna Bali Heritage" ;
+    :beradaDi :wil_desa-dauh-puri-kaja ;
+    :didokumentasikanDalam :lap_3149 ;
+    :alamatLengkap "Jln. Verteran No.3, Desa Dauh Puri Kaja, Kota Denpasar, Bali" ;
+    :lintang -8.6546738 ;
+    :bujur 115.216576 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/hotel-inna-bali-heritage/" ;
+    :idSumber "3149" .
+:obj_pura-maospahit-gerenceng a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Maospahit Gerenceng" ;
+    :beradaDi :wil_desa-pemecutan-kaja ;
+    :memilikiJuruPelihara :org_i-gede-sumantara-satrya ;
+    :didokumentasikanDalam :lap_3140 ;
+    :alamatLengkap "Br. Gerenceng, Jln. Dr.Sutomo, Desa Pemecutan Kaja, Kec. Denpasar Utara, Kota Denpasar, Bali" ;
+    :lintang -8.6538408 ;
+    :bujur 115.2105013 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-maospahit-gerenceng/" ;
+    :idSumber "3140" .
+:obj_pura-desa-bale-agung-lan-pura-puseh-desa-adat-tonja a :BangunanCagarBudaya , :PuraDesa , :PuraPuseh , :CagarBudayaKabupatenKota ;
+    :nama "Pura Desa, Bale Agung Lan Pura Puseh Desa Adat Tonja" ;
+    :beradaDi :wil_kel-tonja ;
+    :didokumentasikanDalam :lap_3128 ;
+    :alamatLengkap "Jl. Seroja, Gang Tunas Mekar, Keluraha Tonja, Kec. Denpasar Utara, Kota Denpasar, Bali" ;
+    :lintang -8.6312529 ;
+    :bujur 115.229782 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-desa-bale-agung-lan-pura-puseh-desa-adat-tonja/" ;
+    :idSumber "3128" .
+:obj_nglampad a :DomainAdatRitus ;
+    :nama "Nglampad" ;
+    :beradaDi :wil_desa-pangsan ;
+    :didokumentasikanDalam :lap_3077 ;
+    :alamatLengkap "Desa Pangsan, Kecamatan Petang, Kabupaten Badung, Provinsi Bali" ;
+    :lintang -8.4095864 ;
+    :bujur 115.2209602 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/nglampad/" ;
+    :idSumber "3077" .
+:obj_pura-dalem-purwa-kubontingguh a :BangunanCagarBudaya , :PuraDalem , :CagarBudayaKabupatenKota ;
+    :nama "Pura Dalem Purwa Kubontingguh" ;
+    :beradaDi :wil_desa-denbatas ;
+    :didokumentasikanDalam :lap_3078 ;
+    :alamatLengkap "Desa Denbatas, Kec. Tabanan, Kab. Tabanan, Bali" ;
+    :lintang -8.5120711 ;
+    :bujur 115.1387157 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-dalem-purwa-kubontingguh/" ;
+    :idSumber "3078" .
+:obj_pura-batursari a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Batursari" ;
+    :beradaDi :wil_desa-biaung ;
+    :didokumentasikanDalam :lap_3060 ;
+    :alamatLengkap "Desa Biaung, Kec.Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.4069375 ;
+    :bujur 115.1609219 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-batursari/" ;
+    :idSumber "3060" .
+:obj_pura-pucak-beluangan a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Pucak Beluangan" ;
+    :beradaDi :wil_desa-luwus ;
+    :didokumentasikanDalam :lap_3040 ;
+    :alamatLengkap "Desa Luwus, Kec. Baturiti, Kab. Tabanan, Bali" ;
+    :lintang -8.3913369 ;
+    :bujur 115.2058226 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-pucak-beluangan/" ;
+    :idSumber "3040" .
+:obj_pura-luhur-sekartaji a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Sekartaji" ;
+    :beradaDi :wil_desa-pekraman-sekartaji ;
+    :didokumentasikanDalam :lap_3009 ;
+    :alamatLengkap "Desa Pekraman Sekartaji, Desa Sedandan, Kec. Tabanan, Kab. Tabanan, Bali" ;
+    :lintang -8.4799445 ;
+    :bujur 115.142758 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-sekartaji/" ;
+    :idSumber "3009" .
+:obj_gambang-kwanji a :DomainAdatRitus ;
+    :nama "Gambang Kwanji" ;
+    :beradaDi :wil_kel-sempidi ;
+    :didokumentasikanDalam :lap_3006 ;
+    :alamatLengkap "Desa Adat Kwanji, Kelurahan Sempidi, Kecamatan Mengwi, Kabupaten Badung, Provinsi Bali" ;
+    :lintang -8.6140405 ;
+    :bujur 115.1795818 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/gambang-kwanji/" ;
+    :idSumber "3006" .
+:obj_entil a :DomainKerajinanTradisional ;
+    :nama "Entil" ;
+    :beradaDi :wil_kab-tabanan ;
+    :didokumentasikanDalam :lap_2864 ;
+    :alamatLengkap "Kabupaten Tabanan" ;
+    :lintang -8.4595561 ;
+    :bujur 115.0465991 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/entil/" ;
+    :idSumber "2864" .
+:obj_ngrebeg-di-pura-puseh-batubulan a :DomainAdatRitus ;
+    :nama "Ngrĕbĕg di Pura Puseh Batubulan" ;
+    :beradaDi :wil_desa-batubulan ;
+    :didokumentasikanDalam :lap_2816 ;
+    :alamatLengkap "Desa Batubulan, Kecamatan Sukawati, Kabupaten Gianyar, Provinsi Bali" ;
+    :lintang -8.6061359 ;
+    :bujur 115.2554551 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/ngrebeg-di-pura-puseh-batubulan/" ;
+    :idSumber "2816" .
+:obj_pura-batur-sri-murti a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Batur Sri Murti" ;
+    :beradaDi :wil_desa-biaung ;
+    :memilikiJuruPelihara :org_i-wayan-wetera ;
+    :didokumentasikanDalam :lap_2808 ;
+    :alamatLengkap "Dsn. Pemani, Desa Biaung, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.4100374 ;
+    :bujur 115.1682622 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-batur-sri-murti/" ;
+    :idSumber "2808" .
+:obj_ritus-nyelung-subak-gede-buahan a :DomainAdatRitus ;
+    :nama "Ritus Nyelung Subak Gede Buahan" ;
+    :beradaDi :wil_desa-buahan ;
+    :didokumentasikanDalam :lap_2734 ;
+    :alamatLengkap "Desa Buahan, Kecamatan Payangan, Kabupaten Gianyar, Provinsi Bali" ;
+    :lintang -8.3929864 ;
+    :bujur 115.2361842 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/ritus-nyelung-subak-gede-buahan/" ;
+    :idSumber "2734" .
+:obj_pura-batur-kaja-kalembang a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Batur Kaja Kalembang" ;
+    :beradaDi :wil_desa-rejasa ;
+    :memilikiJuruPelihara :org_i-gusti-komang-sudiarta ;
+    :didokumentasikanDalam :lap_2727 ;
+    :alamatLengkap "Desa Rejasa, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.4470759 ;
+    :bujur 115.1116332 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-batur-kaja-kalembang/" ;
+    :idSumber "2727" .
+:obj_siat-sampian a :DomainAdatRitus ;
+    :nama "Siat Sampian" ;
+    :beradaDi :wil_desa-bedulu ;
+    :didokumentasikanDalam :lap_2691 ;
+    :alamatLengkap "Desa Bedulu, Kecamatan Blahbatuh, Kabupaten Gianyar, Provinsi Bali" ;
+    :lintang -8.5235791 ;
+    :bujur 115.2953192 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/siat-sampian/" ;
+    :idSumber "2691" .
+:obj_pura-batu-belig a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Batu Belig" ;
+    :beradaDi :wil_desa-rejasa ;
+    :didokumentasikanDalam :lap_2653 ;
+    :alamatLengkap "Dsn. Kalembang, Desa Rejasa, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.444249 ;
+    :bujur 115.107909 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-batu-belig/" ;
+    :idSumber "2653" .
+:obj_pura-tamba-waras a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Tamba Waras" ;
+    :beradaDi :wil_desa-sangketan ;
+    :memilikiJuruPelihara :org_i-nyoman-suka-adnyana ;
+    :didokumentasikanDalam :lap_2648 ;
+    :alamatLengkap "Desa Sangketan, Kec. Penebel, Kab. Tabanan,Bali" ;
+    :lintang -8.4108258 ;
+    :bujur 115.0908571 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-tamba-waras/" ;
+    :idSumber "2648" .
+:obj_pura-luhur-pucak-petali a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Pucak Petali" ;
+    :beradaDi :wil_desa-jatiluwih ;
+    :memilikiJuruPelihara :org_i-ketut-ratnawan ;
+    :didokumentasikanDalam :lap_2640 ;
+    :alamatLengkap "Desa Jatiluwih, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.3623363 ;
+    :bujur 115.1157161 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-pucak-petali/" ;
+    :idSumber "2640" .
+:obj_pura-luhur-muncak-sari a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Muncak Sari" ;
+    :beradaDi :wil_desa-sangketan ;
+    :memilikiJuruPelihara :org_i-wayan-sukasana ;
+    :didokumentasikanDalam :lap_2622 ;
+    :alamatLengkap "Br. Anyar, Desa Sangketan, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.3860596 ;
+    :bujur 115.0868762 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-muncak-sari/" ;
+    :idSumber "2622" .
+:obj_pura-luhur-besi-kalung a :BangunanCagarBudaya , :PuraLuhur , :CagarBudayaKabupatenKota ;
+    :nama "Pura Luhur Besi Kalung" ;
+    :beradaDi :wil_desa-babahan ;
+    :memilikiJuruPelihara :org_i-nengah-puja-arta ;
+    :didokumentasikanDalam :lap_2608 ;
+    :alamatLengkap "Desa Adat Utu, Desa Babahan, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.3768296 ;
+    :bujur 115.1430658 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-luhur-besi-kalung/" ;
+    :idSumber "2608" .
+:obj_pura-yeh-gangga a :BangunanCagarBudaya , :Pura , :CagarBudayaProvinsi ;
+    :nama "Pura Yeh Gangga" ;
+    :beradaDi :wil_desa-perean-tengah ;
+    :didokumentasikanDalam :lap_2242 ;
+    :alamatLengkap "Br. Tuka, Desa Perean Tengah, Kec. Baturiti, Kab. Tabanan, Bali" ;
+    :lintang -8.4291680219669 ;
+    :bujur 115.1971942652 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-yeh-gangga/" ;
+    :idSumber "2242" .
+:obj_tradisi-masuryak a :DomainAdatRitus ;
+    :nama "Tradisi Masuryak" ;
+    :beradaDi :wil_desa-adat-bongan-gede ;
+    :didokumentasikanDalam :lap_2228 ;
+    :alamatLengkap "Desa Adat Bongan Gede Tabanan" ;
+    :lintang -8.5611722 ;
+    :bujur 115.1118354 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-masuryak/" ;
+    :idSumber "2228" .
+:obj_tari-baris-klemat a :DomainAdatRitus ;
+    :nama "Tari Baris Klemat" ;
+    :beradaDi :wil_desa-cemagi ;
+    :didokumentasikanDalam :lap_2203 ;
+    :alamatLengkap "Desa adat, Jl. Raya Seseh, Cemagi, Kec. Mengwi, Kabupaten Badung, Bali" ;
+    :lintang -8.6455324 ;
+    :bujur 115.1151551 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tari-baris-klemat/" ;
+    :idSumber "2203" .
+:obj_pura-natar-jemeng a :BangunanCagarBudaya , :Pura , :CagarBudayaKabupatenKota ;
+    :nama "Pura Natar Jemeng" ;
+    :beradaDi :wil_desa-tua ;
+    :memilikiJuruPelihara :org_a-a-ari-wirayuda ;
+    :didokumentasikanDalam :lap_2031 ;
+    :alamatLengkap "Dsn. Pinge, Desa Tua, Kec. Penebel, Kab. Tabanan, Bali" ;
+    :lintang -8.3742286 ;
+    :bujur 115.1765056 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-natar-jemeng/" ;
+    :idSumber "2031" .
+:obj_tradisi-wong-perau a :DomainAdatRitus ;
+    :nama "Tradisi Wong Perau" ;
+    :beradaDi :wil_desa-laba-sari ;
+    :didokumentasikanDalam :lap_1891 ;
+    :alamatLengkap "Desa Laba Sari, Kecamatan Abang, Kabupaten Karangasem, Provinsi Bali" ;
+    :lintang -8.3350994 ;
+    :bujur 115.6209101 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/tradisi-wong-perau/" ;
+    :idSumber "1891" .
+:obj_lukat-geni a :DomainAdatRitus ;
+    :nama "Lukat Geni" ;
+    :beradaDi :wil_desa-semarapura-kelod-kangin ;
+    :didokumentasikanDalam :lap_1724 ;
+    :alamatLengkap "Jl. Semarapura Kangin-Kusa, Semarapura Kelod Kangin, Kec. Dawan, Kabupaten Klungkung, Bali 80761" ;
+    :lintang -8.5366317 ;
+    :bujur 115.4143827 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/lukat-geni/" ;
+    :idSumber "1724" .
+:obj_lawar-bali a :DomainKerajinanTradisional ;
+    :nama "Lawar Bali" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_1697 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4248244 ;
+    :bujur 115.2600506 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/lawar-bali/" ;
+    :idSumber "1697" .
+:obj_aksara-bali a :DomainTradisiLisan ;
+    :nama "Aksara Bali" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_1686 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.6683603 ;
+    :bujur 115.2361689 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/aksara-bali/" ;
+    :idSumber "1686" .
+:obj_hari-raya-galungan-dan-kuningan a :DomainAdatRitus ;
+    :nama "Hari Raya Galungan dan Kuningan" ;
+    :beradaDi :wil_prov-bali ;
+    :didokumentasikanDalam :lap_1598 ;
+    :alamatLengkap "Provinsi Bali" ;
+    :lintang -8.4095178 ;
+    :bujur 115.188916 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/hari-raya-galungan-dan-kuningan/" ;
+    :idSumber "1598" .
+:obj_pura-pucak-penulisan a :BangunanCagarBudaya , :Pura , :CagarBudayaNasional ;
+    :nama "Pura Pucak Penulisan" ;
+    :beradaDi :wil_desa-sukawana ;
+    :memilikiJuruPelihara :org_i-putu-artha-yoga ;
+    :memilikiJuruPelihara :org_i-komang-adiariasa ;
+    :didokumentasikanDalam :lap_1243 ;
+    :alamatLengkap "Jalan Raya Sukawana, Kintamani, Bangli, Bali 80652" ;
+    :lintang -8.2081822 ;
+    :bujur 115.3275212 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-pucak-penulisan/" ;
+    :idSumber "1243" .
+:obj_makepung a :DomainTradisiLisan ;
+    :nama "Makepung" ;
+    :beradaDi :wil_kab-jembrana ;
+    :didokumentasikanDalam :lap_764 ;
+    :alamatLengkap "Kabupaten Jembrana" ;
+    :lintang -8.3605987 ;
+    :bujur 114.6256578 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/makepung/" ;
+    :idSumber "764" .
+:obj_pura-ulun-suwi-subak-pulagan a :DomainSeniPertunjukan ;
+    :nama "Seni Pertunjukan Tektekan Bali" ;
+    :beradaDi :wil_desa-kerambitan ;
+    :didokumentasikanDalam :lap_286 ;
+    :alamatLengkap "Desa Kerambitan Kec. Kerambitan Kab. Tabanan Provinsi Bali" ;
+    :lintang -8.5521491 ;
+    :bujur 115.0777363 ;
+    :urlSumber "https://balaibudayabali.com/cagar-budaya/pura-ulun-suwi-subak-pulagan/" ;
+    :idSumber "286" .
+
+# ---- laporan
+:lap_5979 a :Laporan ;
+    :nama "Laporan Tenun Cepuk Rangrang" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Kain-Tenun-Rangrang-Nusa-Penida.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/12/Pratinjau-Kajian-Kain-Tenun-Rangrang-Nusa-Penida.pdf" .
+:lap_5962 a :Laporan ;
+    :nama "Laporan Tradisi Kebo Dongol" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tradisi-Kebo-Dongol.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/12/Pratinjau-Tradisi-Kebo-Dongol.pdf" .
+:lap_5867 a :Laporan ;
+    :nama "Laporan Cingkreman" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Disertasi-Doktor-terkait-cingkreman.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/12/Pratinjau-Disertasi-Doktor-terkait-cingkreman.pdf" .
+:lap_5668 a :Laporan ;
+    :nama "Laporan Tradisi Amuk-Amukan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tradisi-Amuk-amukan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Tradisi-Amuk-amukan.pdf" .
+:lap_5809 a :Laporan ;
+    :nama "Laporan Tari Rejang Ayunan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tesis-Tari-Rejang-Ayunan-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/12/Pratinjau-Tesis-Tari-Rejang-Ayunan-1.pdf" .
+:lap_5623 a :Laporan ;
+    :nama "Laporan Tari Baris Panah" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Tari-Baris-Panah_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Tari-Baris-Panah_compressed.pdf" .
+:lap_5615 a :Laporan ;
+    :nama "Laporan Usada Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-usada-bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-usada-bali.pdf" .
+:lap_5603 a :Laporan ;
+    :nama "Laporan Tradisi Siat Yeh Banjar Teba" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Skripsi-Tradisi-Siat-Yeh-di-Catuspata-Banjar-Teba-Desa-Adat-Jimbaran-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Skripsi-Tradisi-Siat-Yeh-di-Catuspata-Banjar-Teba-Desa-Adat-Jimbaran-1.pdf" .
+:lap_5481 a :Laporan ;
+    :nama "Laporan Gaya Lukisan I Gusti Made Deblog" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "I-GUSTI-MADE-DEBLOG_compressed-1-3.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/I-GUSTI-MADE-DEBLOG_compressed-1-3.pdf" .
+:lap_5475 a :Laporan ;
+    :nama "Laporan Karya Pemijilan Ida Bhatara Sakti Ngerta Gumi" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tesis-Upacara-Ngerta-Gumi-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Tesis-Upacara-Ngerta-Gumi-1.pdf" .
+:lap_5446 a :Laporan ;
+    :nama "Laporan Mengarak Sokok" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Mengarak-Sokok.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Mengarak-Sokok.pdf" .
+:lap_4488 a :Laporan ;
+    :nama "Laporan Arak Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "ARAK-BALI.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/ARAK-BALI.pdf" .
+:lap_5416 a :Laporan ;
+    :nama "Laporan Barong Swari" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Barong-Swari.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Barong-Swari.pdf" .
+:lap_5401 a :Laporan ;
+    :nama "Laporan Ngaben" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Ngaben_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Ngaben_compressed.pdf" .
+:lap_5130 a :Laporan ;
+    :nama "Laporan Kerajinan Uyah Kusamba" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Uyah-Kusamba.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Uyah-Kusamba.pdf" .
+:lap_5067 a :Laporan ;
+    :nama "Laporan Kerajinan Gamelan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Kerajinan-Gamelan-Klungkung.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Kerajinan-Gamelan-Klungkung.pdf" .
+:lap_5054 a :Laporan ;
+    :nama "Laporan Kerajinan Genta" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Kerajinan-Genta.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Kerajinan-Genta.pdf" .
+:lap_5048 a :Laporan ;
+    :nama "Laporan Tenun Rangrang Nusa Penida" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kain-Tenun-Rangrang-Nusa-Penida.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kain-Tenun-Rangrang-Nusa-Penida.pdf" .
+:lap_5024 a :Laporan ;
+    :nama "Laporan Kerajinan Perak Celuk" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kerajinan-Perak-Celuk_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kerajinan-Perak-Celuk_compressed.pdf" .
+:lap_5005 a :Laporan ;
+    :nama "Laporan Sampi Gerumbungan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Jurnal-Sampi-Gerumbungan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Jurnal-Sampi-Gerumbungan.pdf" .
+:lap_4358 a :Laporan ;
+    :nama "Laporan Inventarisasi Jaja Laklak" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Inventarisasi-Jaje-Laklak.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Laporan-Inventarisasi-Jaje-Laklak.pdf" .
+:lap_4989 a :Laporan ;
+    :nama "Laporan Tari Rejang Gede" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Buku-Tari-Rejang-Gede.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Buku-Tari-Rejang-Gede.pdf" .
+:lap_4840 a :Laporan ;
+    :nama "Laporan Bumbung Kepyak" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Bumbung-Kepyak-di-Kabupaten-Jembrana-Provinsi-Bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Bumbung-Kepyak-di-Kabupaten-Jembrana-Provinsi-Bali.pdf" .
+:lap_4833 a :Laporan ;
+    :nama "Laporan Tenun Cagcag" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tenun-Cagcag.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Tenun-Cagcag.pdf" .
+:lap_4755 a :Laporan ;
+    :nama "Laporan Layangan Tradisional Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Layangan-Tradisional-Bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/11/Pratinjau-Kajian-Layangan-Tradisional-Bali.pdf" .
+:lap_4748 a :Laporan ;
+    :nama "Laporan Hari Suci Nyepi" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Hari-Suci-Nyepi.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Kajian-Hari-Suci-Nyepi.pdf" .
+:lap_4696 a :Laporan ;
+    :nama "Laporan Kendang Mebarung" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Skripsi-Kendang-Mebarung.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Skripsi-Kendang-Mebarung.pdf" .
+:lap_4663 a :Laporan ;
+    :nama "Laporan Jukut Gonda" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Jukut-Gonda.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Kajian-Jukut-Gonda.pdf" .
+:lap_4657 a :Laporan ;
+    :nama "Laporan Megandu" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Buku-Megandu.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Buku-Megandu.pdf" .
+:lap_4648 a :Laporan ;
+    :nama "Laporan Nganten Masal Pengotan Bangli" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Nganten-Masal-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Kajian-Nganten-Masal-1.pdf" .
+:lap_4636 a :Laporan ;
+    :nama "Laporan Mejaran-jaran" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Mejaran-jaranan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Mejaran-jaranan.pdf" .
+:lap_4617 a :Laporan ;
+    :nama "Laporan Loloh Cemcem" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Loloh-Cemcem.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Kajian-Loloh-Cemcem.pdf" .
+:lap_4577 a :Laporan ;
+    :nama "Laporan Uyah Amed" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Uyah-Amed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Laporan-Uyah-Amed.pdf" .
+:lap_4567 a :Laporan ;
+    :nama "Laporan Pura Puseh Kangin Carangsari" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Laporan-Pura-Puseh-Carangsari.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Pura-Puseh-Carangsari.pdf" .
+:lap_4558 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Dalem Surya 2007" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2007"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Hasil-Inventarisasi-Benda-Cagar-Budaya-Di-Pura-Dalem-Surya-Sekala-dan-Pura-Puseh-Desa-Sembung-Sobangan-Kecamatan-Mengwi-Kabupaten-Badung-Tahun-2007-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Hasil-Inventarisasi-Benda-Cagar-Budaya-Di-Pura-Dalem-Surya-Sekala-dan-Pura-Puseh-Desa-Sembung-Sobangan-Kecamatan-Mengwi-Kabupaten-Badung-Tahun-2007-1.pdf" .
+:lap_4553 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Dalem Sarin Bwana" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1-2.pdf" .
+:lap_4533 a :Laporan ;
+    :nama "Laporan Nyepi Segara" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-WBTB-Nyepi-Segara.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Kajian-WBTB-Nyepi-Segara.pdf" .
+:lap_4515 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Petirtaan Pura Penataran Agung Bukian" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung-2.pdf" .
+:lap_4473 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Desa Lan Puseh Sibanggede" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung-1.pdf" .
+:lap_4464 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Luwur Gunung Kukus Gwa Gong" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1-1.pdf" .
+:lap_4456 a :Laporan ;
+    :nama "Laporan Kuliner Tradisional Topot Peliatan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Kajian-Topot.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Kajian-Topot.pdf" .
+:lap_4440 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Kahyangan Jagat Dalem Solo 2006" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2006"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Hasil-Kegiatan-Pelaksanaan-Inventarisasi-Benda-Cagar-Budaya_Situs-Di-Pura-Dalem-Solo-Dusun-Aseman-Desa-Sedang-Kecamatan-Abiansemal-Kabupaten-Badung-Tahun-2006-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Laporan-Hasil-Kegiatan-Pelaksanaan-Inventarisasi-Benda-Cagar-Budaya_Situs-Di-Pura-Dalem-Solo-Dusun-Aseman-Desa-Sedang-Kecamatan-Abiansemal-Kabupaten-Badung-Tahun-2006-1.pdf" .
+:lap_4434 a :Laporan ;
+    :nama "Laporan Tari Daa Malom" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Kajian-Tari-Daa-Malom.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Kajian-Tari-Daa-Malom.pdf" .
+:lap_4420 a :Laporan ;
+    :nama "Laporan Tradisi Melukat" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Buku-Tradisi-Melukat.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Buku-Tradisi-Melukat.pdf" .
+:lap_4378 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Kereban Langit" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :namaBerkasLaporan "Copy-of-LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Copy-of-LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" .
+:lap_4370 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Luhur Giri Kusuma" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Copy-of-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Copy-of-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung.pdf" .
+:lap_4352 a :Laporan ;
+    :nama "Laporan Mebayang-Bayang" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Mebayang-bayang.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Pratinjau-Laporan-Mebayang-bayang.pdf" .
+:lap_4345 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Luhur Uluwatu" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Copy-of-Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Copy-of-Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1.pdf" .
+:lap_4337 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Purusada Kapal" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Copy-of-Copy-of-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/10/Copy-of-Copy-of-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Badung.pdf" .
+:lap_4318 a :Laporan ;
+    :nama "Laporan Baris Sumbu Desa Adat Semanik" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Tari-Baris-Sumbu.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Tari-Baris-Sumbu.pdf" .
+:lap_4291 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Saih" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :namaBerkasLaporan "Copy-of-LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Copy-of-LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" .
+:lap_4282 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Selonding" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Kegiatan-Inventarisasi-Cagar-Budaya_Yang-Diduga-Sebagai-Cagar-Budaya-di-Kabupaten-Badung-Provinsi-Bali-2016-1.pdf" .
+:lap_4268 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Taman Ayun" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :namaBerkasLaporan "LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/LAPORAN-PENDOKUMENTASIAN-CAGAR-BUDAYA-DAN-OBJEK-YANG-DIDUGA-CAGAR-BUDAYA-DI-KABUPATEN-BADUNG-PROVINSI-BALI.docx-1-1.pdf" .
+:lap_4259 a :Laporan ;
+    :nama "Laporan Pemutakhiran data Candi Tebing Gunung Kawi 2020" ;
+    :jenisKegiatanLaporan "Pemutakhiran data" ;
+    :tahunLaporan "2020"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pemutakhiran-DAS-Pakerisan-Tahun-2020-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pemutakhiran-DAS-Pakerisan-Tahun-2020-1.pdf" .
+:lap_4221 a :Laporan ;
+    :nama "Laporan Pemutakhiran data Pura Kebo Edan 2025" ;
+    :jenisKegiatanLaporan "Pemutakhiran data" ;
+    :tahunLaporan "2025"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pemutakhiran-Data-CB-ODCB-di-Kabupaten-Gianyar-Tahun-2025-1-4.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pemutakhiran-Data-CB-ODCB-di-Kabupaten-Gianyar-Tahun-2025-1-4.pdf" .
+:lap_4206 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Masceti Sanding" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Inventarisasi-di-Desa-Sanding-Kec-Tampaksiring-2016-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Inventarisasi-di-Desa-Sanding-Kec-Tampaksiring-2016-1.pdf" .
+:lap_4198 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Mengening" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Inventarisasi-DAS-Pakerisan-Tahap-2-2003.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Inventarisasi-DAS-Pakerisan-Tahap-2-2003.pdf" .
+:lap_4190 a :Laporan ;
+    :nama "Laporan Baris Kekupu Banjar Lebah" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Tesis-Tari-Baris-Kekupu-Banjar-Lebah-Desa-Sumerta_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Tesis-Tari-Baris-Kekupu-Banjar-Lebah-Desa-Sumerta_compressed.pdf" .
+:lap_4035 a :Laporan ;
+    :nama "Laporan Aci Sanghyang Grodog" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Aci-Sanghyang-Grodog.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Kajian-Aci-Sanghyang-Grodog.pdf" .
+:lap_3967 a :Laporan ;
+    :nama "Laporan Siat Api Desa Adat Duda" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Buku-Siat-Api_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Buku-Siat-Api_compressed.pdf" .
+:lap_3878 a :Laporan ;
+    :nama "Laporan Bungbung Gebyog" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-skripsi-bumbung-gebyog-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/pratinjau-skripsi-bumbung-gebyog-1.pdf" .
+:lap_3872 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Puseh Sanding" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Inventarisasi-di-Desa-Sanding-Kec-Tampaksiring-2016.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Inventarisasi-di-Desa-Sanding-Kec-Tampaksiring-2016.pdf" .
+:lap_3830 a :Laporan ;
+    :nama "Laporan Male" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Skripsi-Male.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Skripsi-Male.pdf" .
+:lap_3801 a :Laporan ;
+    :nama "Laporan Pemutakhiran data Pura Tirta Empul 2020" ;
+    :jenisKegiatanLaporan "Pemutakhiran data" ;
+    :tahunLaporan "2020"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pemutakhiran-DAS-Pakerisan-Tahun-2020.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pemutakhiran-DAS-Pakerisan-Tahun-2020.pdf" .
+:lap_3788 a :Laporan ;
+    :nama "Laporan Berko" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kesenian-Berko.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Kesenian-Berko.pdf" .
+:lap_3739 a :Laporan ;
+    :nama "Laporan Sate Lilit" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Sate-Lilit.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Sate-Lilit.pdf" .
+:lap_3732 a :Laporan ;
+    :nama "Laporan Pemutakhiran data Kuburan Prasejarah Manikliyu" ;
+    :jenisKegiatanLaporan "Pemutakhiran data" ;
+    :namaBerkasLaporan "Laporan-Pemurtakhiran-Data-Desa-Manikliyu-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pemurtakhiran-Data-Desa-Manikliyu-1.pdf" .
+:lap_3687 a :Laporan ;
+    :nama "Laporan Lontar Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Lontar-Bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Lontar-Bali.pdf" .
+:lap_3607 a :Laporan ;
+    :nama "Laporan Nangluk Merana" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Nangluk-Merana.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Nangluk-Merana.pdf" .
+:lap_3579 a :Laporan ;
+    :nama "Laporan Tari Canglongleng" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tari-Canglongleng.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Tari-Canglongleng.pdf" .
+:lap_3509 a :Laporan ;
+    :nama "Laporan Kain Tenun Loloan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kain-Tenun-Loloan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Kain-Tenun-Loloan.pdf" .
+:lap_3469 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Kehen 2010" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2010"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Hasil-Pelaksanaan-Inventarisasi-Cagar-Buday_Situs-Pura-Kehen-Kel.Cempaga-Kab.Bangli-Prov.Bali-Tahun-2010-1-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Hasil-Pelaksanaan-Inventarisasi-Cagar-Buday_Situs-Pura-Kehen-Kel.Cempaga-Kab.Bangli-Prov.Bali-Tahun-2010-1-2.pdf" .
+:lap_3464 a :Laporan ;
+    :nama "Laporan Payas Dirga" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Kajian-Payas-Dirga.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Kajian-Payas-Dirga.pdf" .
+:lap_3457 a :Laporan ;
+    :nama "Laporan Gending Ancag-Ancagan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Gending-Ancag-ancagan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Gending-Ancag-ancagan.pdf" .
+:lap_3350 a :Laporan ;
+    :nama "Laporan Karya Alilitan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Karye-Alilitan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Karye-Alilitan.pdf" .
+:lap_3421 a :Laporan ;
+    :nama "Laporan Baris Gede Telek" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Tari-Baris-Gede-Telek.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Tari-Baris-Gede-Telek.pdf" .
+:lap_3423 a :Laporan ;
+    :nama "Laporan Inventarisasi Masjid Agung Jami’ Singaraja 2017" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2017"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pelaksanaan-Inventarisasi-dan-Pemetaan-di-Kota-Tua-Singaraja-Kab.Buleleng-Prov.Bali-Tahun-2017-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pelaksanaan-Inventarisasi-dan-Pemetaan-di-Kota-Tua-Singaraja-Kab.Buleleng-Prov.Bali-Tahun-2017-1.pdf" .
+:lap_3415 a :Laporan ;
+    :nama "Laporan Gandrung Bangunurip" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Gandrung-Bangunurip.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Gandrung-Bangunurip.pdf" .
+:lap_3397 a :Laporan ;
+    :nama "Laporan Meprani" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Ritual-Meprani.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Ritual-Meprani.pdf" .
+:lap_3400 a :Laporan ;
+    :nama "Laporan Inventarisasi Rumah Nyoman Rai Srimben 2017" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2017"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Inventarisasi-Cagar-Budaya-dan-Yang-Diduga-Cagar-Budaya-Terkait-Alm.-Mr.-I-Gusti-Ketut-Pudja-dan-Alm.-Ni-Nyoman-Rai-Serimben-Tahun-2017-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Kegiatan-Inventarisasi-Cagar-Budaya-dan-Yang-Diduga-Cagar-Budaya-Terkait-Alm.-Mr.-I-Gusti-Ketut-Pudja-dan-Alm.-Ni-Nyoman-Rai-Serimben-Tahun-2017-1.pdf" .
+:lap_3387 a :Laporan ;
+    :nama "Laporan Gamelan Gambang Desa Tangkas" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Gamelan-Gambang-Desa-Tangkas.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Gamelan-Gambang-Desa-Tangkas.pdf" .
+:lap_3366 a :Laporan ;
+    :nama "Laporan Pendokumentasian Manusia Prasejarah Gilimanuk" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :namaBerkasLaporan "Laporan-Pendokumentasian-CB-di-Situs-Manusia-Prasejarah-Gilimanuk-2017-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Pendokumentasian-CB-di-Situs-Manusia-Prasejarah-Gilimanuk-2017-1.pdf" .
+:lap_3342 a :Laporan ;
+    :nama "Laporan Inventarisasi Taman Sukasada 2014" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2014"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Inventarisasi-Cagar-Budaya-di-Kabupaten-Karangasem-Provinsi-Bali-Tahun-2014-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Laporan-Kegiatan-Inventarisasi-Cagar-Budaya-di-Kabupaten-Karangasem-Provinsi-Bali-Tahun-2014-1-1.pdf" .
+:lap_3252 a :Laporan ;
+    :nama "Laporan Barong Brutuk" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Laporan-Barong-Brutuk.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Pratinjau-Laporan-Barong-Brutuk.pdf" .
+:lap_3220 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Dasar Bhuana Gelgel" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1-1.pdf" .
+:lap_3208 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Bukit Samong" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/09/Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1.pdf" .
+:lap_3195 a :Laporan ;
+    :nama "Laporan Tari Baris Kekuwung" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "TARI-BARIS-KEKUWUNG-KAJIAN-FINAL-KIRIM-KE-PEMDA-BADUNG-OK.docx-4-8.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/TARI-BARIS-KEKUWUNG-KAJIAN-FINAL-KIRIM-KE-PEMDA-BADUNG-OK.docx-4-8.pdf" .
+:lap_3188 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Puseh Sari" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1-1.pdf" .
+:lap_3178 a :Laporan ;
+    :nama "Laporan Pendataan dan perekaman Pura Taman Sari" ;
+    :jenisKegiatanLaporan "Pendataan dan perekaman" ;
+    :namaBerkasLaporan "Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Pendataan-dan-Perekaman-Cagar-Budaya-di-Kabupaten-Klungkung-1.pdf" .
+:lap_3167 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Blanjong 2016" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2016"^^xsd:gYear ;
+    :namaBerkasLaporan "Salinan-Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-2.pdf" .
+:lap_3157 a :Laporan ;
+    :nama "Laporan Inventarisasi Prasasti Blanjong 2016" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2016"^^xsd:gYear ;
+    :namaBerkasLaporan "Salinan-Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-1.pdf" .
+:lap_3149 a :Laporan ;
+    :nama "Laporan Inventarisasi Hotel Inna Bali Heritage 2016" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2016"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1-1.pdf" .
+:lap_3140 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Maospahit Gerenceng 2016" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2016"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Kota-Denpasar-Prov.Bali-Tahun-2016-1.pdf" .
+:lap_3128 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Desa, Bale Agung Lan Pura Puseh Desa Adat Tonja" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :namaBerkasLaporan "Laporan-Inventaris-di-Keluraha-Tonja-Denpasar-Utara-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Inventaris-di-Keluraha-Tonja-Denpasar-Utara-1.pdf" .
+:lap_3077 a :Laporan ;
+    :nama "Laporan Nglampad" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "LAMPAD-KAJIAN-FINAL-PEMDA-BADUNG-OK.docx-3-7.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/LAMPAD-KAJIAN-FINAL-PEMDA-BADUNG-OK.docx-3-7.pdf" .
+:lap_3078 a :Laporan ;
+    :nama "Laporan Fasilitasi pengkajian/penelitian Pura Dalem Purwa Kubontingguh" ;
+    :jenisKegiatanLaporan "Fasilitasi pengkajian/penelitian" ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Fasilitasi-Pengkajian-Penelitian-Warisan-Budaya-di-Pura-Dalem-Purwa-Kubontingguh.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Kegiatan-Fasilitasi-Pengkajian-Penelitian-Warisan-Budaya-di-Pura-Dalem-Purwa-Kubontingguh.pdf" .
+:lap_3060 a :Laporan ;
+    :nama "Laporan Peninjauan Pura Batursari 1994" ;
+    :jenisKegiatanLaporan "Peninjauan" ;
+    :tahunLaporan "1994"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Peninjauan-Ke-Pura-Batur-Sari-Dusun-Pumahan-Desa-Biaung-Kec.Penebel-Kab.Tabanan-Tahun-1994-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Peninjauan-Ke-Pura-Batur-Sari-Dusun-Pumahan-Desa-Biaung-Kec.Penebel-Kab.Tabanan-Tahun-1994-1.pdf" .
+:lap_3040 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Pucak Beluangan" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :namaBerkasLaporan "Laporan-Pendokumentasian-Desa-Tua-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Pendokumentasian-Desa-Tua-1.pdf" .
+:lap_3009 a :Laporan ;
+    :nama "Laporan Peninjauan Pura Luhur Sekartaji 2018" ;
+    :jenisKegiatanLaporan "Peninjauan" ;
+    :tahunLaporan "2018"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Peninjauan-Cagar-Budaya-Pura-Luhur-Sekartaji-Desa-Sesandan-Kec.Tabanan-Kab.Tabanan-Prov.Bali-Tahun-2018-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Peninjauan-Cagar-Budaya-Pura-Luhur-Sekartaji-Desa-Sesandan-Kec.Tabanan-Kab.Tabanan-Prov.Bali-Tahun-2018-1.pdf" .
+:lap_3006 a :Laporan ;
+    :nama "Laporan Gambang Kwanji" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-laporan-gambang-kwanji.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/pratinjau-laporan-gambang-kwanji.pdf" .
+:lap_2864 a :Laporan ;
+    :nama "Laporan Entil" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-laporan-entil.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/pratinjau-laporan-entil.pdf" .
+:lap_2816 a :Laporan ;
+    :nama "Laporan Ngrĕbĕg di Pura Puseh Batubulan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-laporan-ngerebeg-batubulan.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/pratinjau-laporan-ngerebeg-batubulan.pdf" .
+:lap_2808 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Batur Sri Murti 2021" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :tahunLaporan "2021"^^xsd:gYear ;
+    :namaBerkasLaporan "Salinan-Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-1.pdf" .
+:lap_2734 a :Laporan ;
+    :nama "Laporan Ritus Nyelung Subak Gede Buahan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-laporan-nyelung-subak-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/pratinjau-laporan-nyelung-subak-2.pdf" .
+:lap_2727 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Batur Kaja Kalembang 2021" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :tahunLaporan "2021"^^xsd:gYear ;
+    :namaBerkasLaporan "Salinan-Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Salinan-Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1.pdf" .
+:lap_2691 a :Laporan ;
+    :nama "Laporan Siat Sampian" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "pratinjau-laporan-siat-sampian.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/pratinjau-laporan-siat-sampian.pdf" .
+:lap_2653 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Batu Belig 2021" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :tahunLaporan "2021"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-2.pdf" .
+:lap_2648 a :Laporan ;
+    :nama "Laporan Pura Luhur Tamba Waras" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Laporan-Catur-Angga-2014-1-3.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Catur-Angga-2014-1-3.pdf" .
+:lap_2640 a :Laporan ;
+    :nama "Laporan Pura Luhur Pucak Petali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Laporan-Catur-Angga-2014-1-2.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Catur-Angga-2014-1-2.pdf" .
+:lap_2622 a :Laporan ;
+    :nama "Laporan Pura Luhur Muncak Sari" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Laporan-Catur-Angga-2014-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Catur-Angga-2014-1-1.pdf" .
+:lap_2608 a :Laporan ;
+    :nama "Laporan Pura Luhur Besi Kalung" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Laporan-Catur-Angga-2014-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Catur-Angga-2014-1.pdf" .
+:lap_2242 a :Laporan ;
+    :nama "Laporan Inventarisasi Pura Yeh Gangga 2018" ;
+    :jenisKegiatanLaporan "Inventarisasi" ;
+    :tahunLaporan "2018"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Desa-Perean-Kec.Baturiti-Kab.Tabanan-Prov.Bali-Tahun-2018-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Pelaksanaan-Inventarisasi-Cagar-Budaya-Di-Desa-Perean-Kec.Baturiti-Kab.Tabanan-Prov.Bali-Tahun-2018-1-1.pdf" .
+:lap_2228 a :Laporan ;
+    :nama "Laporan Tradisi Masuryak" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tradisi-Masuryak.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Pratinjau-Tradisi-Masuryak.pdf" .
+:lap_2203 a :Laporan ;
+    :nama "Laporan Tari Baris Klemat" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Tari-Baris-Klemat.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Pratinjau-Tari-Baris-Klemat.pdf" .
+:lap_2031 a :Laporan ;
+    :nama "Laporan Pendokumentasian Pura Natar Jemeng 2021" ;
+    :jenisKegiatanLaporan "Pendokumentasian" ;
+    :tahunLaporan "2021"^^xsd:gYear ;
+    :namaBerkasLaporan "Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-1.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Laporan-Kegiatan-Pendokumentasian-Objek-Yang-Diduga-Cagar-Budaya-di-Kecamatan-Penebel-Kabupaten-Tabanan-Tahun-2021-1-1.pdf" .
+:lap_1891 a :Laporan ;
+    :nama "Laporan Tradisi Wong Perau" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Tradisi-Wong-Perau.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/08/Tradisi-Wong-Perau.pdf" .
+:lap_1724 a :Laporan ;
+    :nama "Laporan Lukat Geni" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Tradisi-Lukat-Geni.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/Tradisi-Lukat-Geni.pdf" .
+:lap_1697 a :Laporan ;
+    :nama "Laporan Lawar Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Lawar-Bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/Lawar-Bali.pdf" .
+:lap_1686 a :Laporan ;
+    :nama "Laporan Aksara Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Aksara-Bali.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/Aksara-Bali.pdf" .
+:lap_1598 a :Laporan ;
+    :nama "Laporan Hari Raya Galungan dan Kuningan" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "PRATINJAU-KAJIAN-GALUNGAN-DAN-KUNINGAN-.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/PRATINJAU-KAJIAN-GALUNGAN-DAN-KUNINGAN-.pdf" .
+:lap_1243 a :Laporan ;
+    :nama "Laporan Infografis Pura Pucak Penulisan" ;
+    :jenisKegiatanLaporan "Infografis" ;
+    :namaBerkasLaporan "Infografis-Part-1_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/Infografis-Part-1_compressed.pdf" .
+:lap_764 a :Laporan ;
+    :nama "Laporan Makepung" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "Pratinjau-Makepung.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/Pratinjau-Makepung.pdf" .
+:lap_286 a :Laporan ;
+    :nama "Laporan Seni Pertunjukan Tektekan Bali" ;
+    :jenisKegiatanLaporan "Tidak tercantum pada nama berkas" ;
+    :namaBerkasLaporan "TEKTEKAN-DI-DESA-KERAMBITAN-TABANAN-PROVINSI-BALI_compressed.pdf" ;
+    :urlSumber "https://balaibudayabali.com/wp-content/uploads/2026/07/TEKTEKAN-DI-DESA-KERAMBITAN-TABANAN-PROVINSI-BALI_compressed.pdf" .
+# ===================================================================
+# BAGIAN 3: FAKTA TERKURASI MANUAL
+# ===================================================================
+
+#################################################################
+# 1. Benda di dalam bangunan
+
+:obj_prasasti-blanjong :beradaDi :obj_pura-blanjong .
+
+#################################################################
+# 2. Kelompok objek
+
+:kel_catur-angga a :KelompokObjek ; :nama "Catur Angga" .
+:obj_pura-luhur-tamba-waras :bagianDari :kel_catur-angga .
+:obj_pura-luhur-pucak-petali   :bagianDari :kel_catur-angga .
+:obj_pura-luhur-muncak-sari    :bagianDari :kel_catur-angga .
+:obj_pura-luhur-besi-kalung    :bagianDari :kel_catur-angga .
+
+:kel_das-pakerisan a :KelompokObjek ; :nama "DAS Pakerisan" .
+:obj_candi-tebing-gunung-kawi :bagianDari :kel_das-pakerisan .
+:obj_pura-mengening           :bagianDari :kel_das-pakerisan .
+:obj_pura-tirta-empul         :bagianDari :kel_das-pakerisan .
+:obj_pura-masceti-sanding     :bagianDari :kel_das-pakerisan .
+:obj_pura-puseh-sanding       :bagianDari :kel_das-pakerisan .
