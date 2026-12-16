@@ -1,3 +1,6 @@
+Laporan:
+https://docs.google.com/document/d/1VS8feiQtNhXRUtn_ChlccYQcD6VeVp9rzWLCd8zxPxw/
+
 ## kelas
 
 ```
