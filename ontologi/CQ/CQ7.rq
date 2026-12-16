@@ -1,0 +1,26 @@
+# CQ7: Situs/kawasan dengan minimal dua kabupaten/kota diketahui.
+# FILTER pasangan berbeda menggantikan HAVING; OPTIONAL/BOUND menggantikan EXISTS di BIND.
+# Kosong berarti tidak ditemukan pada snapshot, bukan bukti tidak ada di dunia nyata.
+# Lokasi diambil dari beradaDi; flag peringkat berarti diketahui, bukan bukti provenance inferensi.
+PREFIX cb: <http://cagarbudaya.bali/rsbp2026#>
+SELECT ?objek ?nama (COUNT(DISTINCT ?kab) AS ?jumlahKabupaten)
+       (GROUP_CONCAT(DISTINCT ?namaKab; separator="; ") AS ?kabupatenKota)
+       ?peringkatProvinsiDiketahui
+WHERE {
+  { ?objek a cb:SitusCagarBudaya . }
+  UNION
+  { ?objek a cb:KawasanCagarBudaya . }
+  ?objek cb:nama ?namaLiteral ; cb:beradaDi ?kab ; cb:beradaDi ?kabLain .
+  ?kab a cb:KabupatenKota ; cb:nama ?kabLiteral .
+  ?kabLain a cb:KabupatenKota .
+  FILTER(?kab != ?kabLain)
+  BIND(STR(?namaLiteral) AS ?nama)
+  BIND(STR(?kabLiteral) AS ?namaKab)
+  OPTIONAL {
+    ?objek a cb:CagarBudayaProvinsi .
+    BIND(STR("provinsi") AS ?provinsiDiketahui)
+  }
+  BIND(STR(BOUND(?provinsiDiketahui)) AS ?peringkatProvinsiDiketahui)
+}
+GROUP BY ?objek ?nama ?peringkatProvinsiDiketahui
+ORDER BY ?nama
